@@ -58,8 +58,8 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0}
 .vbar .pdf{grid-column:10/11;justify-self:end;white-space:nowrap}
 .stage{position:absolute;left:var(--g);right:var(--g);top:110px;bottom:var(--g);display:flex;align-items:flex-start;justify-content:flex-start}
 .stage img{display:block;max-width:100%;max-height:100%;width:auto;height:auto;user-select:none;-webkit-user-drag:none;animation:in .5s ease}
-.hit{position:absolute;top:100px;bottom:0;width:50%;z-index:2;cursor:pointer}
-.hit.prev{left:0}.hit.next{right:0}
+.hit{position:absolute;top:100px;bottom:0;width:50%;z-index:2}
+.hit.prev{left:0;cursor:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%2240%22%20height%3D%2232%22%20viewBox%3D%220%200%2040%2032%22%3E%3Cpath%20d%3D%22M34%2016H6M16%208L6%2016L16%2024%22%20fill%3D%22none%22%20stroke%3D%22%23fff%22%20stroke-width%3D%224%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22/%3E%3Cpath%20d%3D%22M34%2016H6M16%208L6%2016L16%2024%22%20fill%3D%22none%22%20stroke%3D%22%23111%22%20stroke-width%3D%221.6%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22/%3E%3C/svg%3E") 20 16,w-resize}.hit.next{right:0;cursor:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%2240%22%20height%3D%2232%22%20viewBox%3D%220%200%2040%2032%22%3E%3Cpath%20d%3D%22M6%2016H34M24%208L34%2016L24%2024%22%20fill%3D%22none%22%20stroke%3D%22%23fff%22%20stroke-width%3D%224%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22/%3E%3Cpath%20d%3D%22M6%2016H34M24%208L34%2016L24%2024%22%20fill%3D%22none%22%20stroke%3D%22%23111%22%20stroke-width%3D%221.6%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22/%3E%3C/svg%3E") 20 16,e-resize}
 .thumbs{position:absolute;inset:100px 0 0;z-index:4;background:var(--bg);overflow-y:auto;padding:10px var(--g) 60px;display:none;row-gap:44px;align-items:end;align-content:start}
 .thumbs.on{display:grid;animation:in .3s ease}
 .thumbs button{grid-column:span 2;text-align:left;display:block;color:var(--mute)}
