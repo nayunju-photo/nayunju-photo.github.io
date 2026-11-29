@@ -199,12 +199,20 @@ const SHOW_INFO = false;
 /* 인포 페이지 대표 사진 */
 const HERO = ['images/info/hero.jpg',2400,1920];
 
-/* View Portfolio — 선별 사진 (임시로 20장). [작업 id, 사진 번호(1부터)] */
+/* View Portfolio — 선별 사진 25장 (작업마다 2~3장, 임시). [작업 id, 사진 번호(1부터)]
+   같은 작업 사진은 연달아 적으면 VIEW ALL에서 한 묶음으로 붙어 보여요. */
 const SELECTED = [
-  ['mirror',11], ['trajectory',5], ['zoo',2], ['the-human-paper',1], ['square-flower',4],
-  ['alice',4], ['baek-ayeon',2], ['mirror',9], ['zoo',11], ['20',4],
-  ['trajectory',3], ['square-flower',2], ['the-human-paper',7], ['zoo',4], ['barbie',3],
-  ['alice',1], ['trajectory',7], ['baek-ayeon',3], ['zoo',9], ['20',9],
+  ['mirror',11], ['mirror',9], ['mirror',1],
+  ['the-human-paper',1], ['the-human-paper',4],
+  ['trajectory',3], ['trajectory',5], ['trajectory',7],
+  ['zoo',2], ['zoo',11], ['zoo',4],
+  ['alice',4], ['alice',1],
+  ['square-flower',4], ['square-flower',2],
+  ['20',4], ['20',9],
+  ['hiss',3], ['hiss',4],
+  ['ald4',2], ['ald4',6],
+  ['baek-ayeon',2], ['baek-ayeon',3],
+  ['barbie',1], ['barbie',3],
 ];
 
 /* 작가 소개글 — 줄글. 아직 확정 전이라 임시 문장이에요. 문단마다 한 줄씩. */
@@ -218,7 +226,7 @@ const BIO = [
 const norm=x=>typeof x==='string'?{src:x}:Array.isArray(x)?{src:x[0],w:x[1],h:x[2]}:x;
 WORKS.forEach(w=>{ w.images=(w.images||[]).map(norm); });
 const PORTFOLIO={id:'portfolio',title:'',client:'',category:'',credits:[],
-  images:SELECTED.map(([id,n])=>{const w=WORKS.find(x=>x.id===id); return w&&w.images[n-1];}).filter(Boolean)};
+  images:SELECTED.map(([id,n])=>{const w=WORKS.find(x=>x.id===id), im=w&&w.images[n-1]; return im&&{...im,grp:id};}).filter(Boolean)};
 
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const ko=s=>/[ㄱ-힝]/.test(s)?' ko':'';
@@ -262,7 +270,9 @@ function openWork(id,start){
   $('vcap').innerHTML=SHOW_INFO?`<span class="${ko(label(w)).trim()}">${esc(label(w))}</span>`:'';
   /* 1~3장씩 묶기 — 정해진 리듬을 돌려 쓰므로 새로고침해도 배치가 같아요 */
   const GROUP=[2,1,1,3,1,2,1,1,2,3,1,1], tb=k=>`<button data-k="${k}" aria-label="${k+1}"><img src="${esc(w.images[k].src)}" alt="" loading="lazy"></button>`;
-  let html='',k=0,g=0; while(k<w.images.length){ const n=Math.min(GROUP[g++%GROUP.length],w.images.length-k); html+='<div class="tg">'+Array.from({length:n},(_,j)=>tb(k+j)).join('')+'</div>'; k+=n; }
+  /* 포트폴리오는 같은 작업끼리 한 묶음, 나머지는 위 리듬대로 */
+  const same=k=>{let n=1; while(k+n<w.images.length&&w.images[k+n].grp===w.images[k].grp) n++; return n;};
+  let html='',k=0,g=0; while(k<w.images.length){ const n=w.images[k].grp?same(k):Math.min(GROUP[g++%GROUP.length],w.images.length-k); html+='<div class="tg">'+Array.from({length:n},(_,j)=>tb(k+j)).join('')+'</div>'; k+=n; }
   $('thumbs').innerHTML=html;
   thumbs(false);
   $('viewer').classList.add('on'); document.body.style.overflow='hidden';
