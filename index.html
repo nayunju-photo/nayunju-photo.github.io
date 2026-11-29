@@ -48,7 +48,7 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;text-transf
 @keyframes in{from{opacity:0}to{opacity:1}}
 
 /* ── 메인: 여백형 그리드 ── */
-.feed{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));column-gap:clamp(24px,4vw,72px);row-gap:clamp(64px,7vw,120px);align-items:center;padding:clamp(72px,8vw,120px) var(--g) 160px}
+.feed{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));column-gap:clamp(24px,4vw,72px);row-gap:clamp(64px,7vw,120px);align-items:center;padding:clamp(20px,2.6vw,40px) var(--g) 160px}
 .card{display:flex;flex-direction:column;align-items:center}
 .card figure{margin:0;overflow:hidden}
 .card img{display:block;width:100%;height:auto;opacity:0;transition:opacity .8s ease}
@@ -67,11 +67,13 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;text-transf
 .pn.prev{left:30px}.pn.next{right:30px}
 .vcap{position:absolute;left:15px;bottom:18px;z-index:3;font-size:14px}
 .vcap:empty{display:none}
-.thumbs{position:absolute;inset:var(--head) 0 0;z-index:4;background:var(--bg);overflow-y:auto;padding:30px var(--g) 80px;display:none;
-  grid-template-columns:repeat(10,minmax(0,1fr));column-gap:16px;row-gap:24px;align-items:center;align-content:start}
-.thumbs.on{display:grid;animation:in .3s ease}
+/* VIEW ALL — DoBeDo처럼: 같은 높이, 1~3장씩 붙은 묶음이 줄마다 흩어져 놓임 */
+.thumbs{--th:clamp(84px,8.6vw,150px);position:absolute;inset:var(--head) 0 0;z-index:4;background:var(--bg);overflow-y:auto;padding:26px 5vw 90px;display:none;
+  flex-wrap:wrap;justify-content:space-around;align-items:center;align-content:flex-start;column-gap:4.5vw;row-gap:calc(var(--th)*.42)}
+.thumbs.on{display:flex;animation:in .3s ease}
+.thumbs .tg{display:flex;gap:max(8px,.75vw);align-items:center}
 .thumbs button{display:block;transition:opacity .25s}
-.thumbs button img{display:block;width:100%;height:auto}
+.thumbs button img{display:block;height:var(--th);width:auto}
 @media (hover:hover){.thumbs:hover button:not(:hover){opacity:.45}}
 
 /* ── 인포 (Dick Jewell 페이지 참고) ── */
@@ -79,6 +81,8 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;text-transf
 .hero h1{margin:0;font-family:var(--display);font-weight:700;font-size:clamp(40px,4.8vw,66px);line-height:1;letter-spacing:-.005em;text-transform:uppercase}
 .hero .vp{display:inline-block;margin-top:16px;font-size:15px;line-height:1.2;transition:opacity .3s ease}
 .hero .vp:hover{opacity:.4}
+.hero figure a{display:block;transition:opacity .3s ease}
+.hero figure a:hover{opacity:.85}
 .hero figure{margin:0;justify-self:end;display:flex;justify-content:flex-end}
 .hero figure img{display:block;max-width:100%;max-height:calc(100svh - var(--head) - 150px);width:auto;height:auto}
 .down{position:absolute;left:50%;bottom:22px;transform:translateX(-50%);padding:8px}
@@ -98,11 +102,11 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;text-transf
   :root{--g:16px;--head:46px}
   .nav{font-size:12px;padding:0 12px}
   .nav{letter-spacing:.01em}.nav .brand{font-size:12px;letter-spacing:0}.nav .brand span{letter-spacing:.08em;margin-left:.35em}
-  .feed{grid-template-columns:repeat(2,minmax(0,1fr));column-gap:16px;row-gap:56px;padding-top:56px}
+  .feed{grid-template-columns:repeat(2,minmax(0,1fr));column-gap:16px;row-gap:56px;padding-top:24px}
   .vbar{font-size:12px;padding:0 12px}
   .stage{left:36px;right:36px;top:70px;bottom:70px}
   .pn.prev{left:12px}.pn.next{right:12px}
-  .thumbs{grid-template-columns:repeat(4,minmax(0,1fr));column-gap:10px;row-gap:14px;padding:20px 12px 60px}
+  .thumbs{--th:74px;padding:20px 12px 60px;column-gap:18px}.thumbs .tg{gap:6px}
   .hero{grid-template-columns:1fr;row-gap:36px;align-content:center;padding:48px 20px 80px}
   .hero figure{justify-self:stretch}
   .hero figure img{max-height:62svh;margin:0 auto}
@@ -128,7 +132,7 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;text-transf
         <h1>Na Yun Ju</h1>
         <a class="vp up" href="#portfolio">View Portfolio</a>
       </div>
-      <figure><img id="hero-img" alt=""></figure>
+      <figure><a href="#portfolio" aria-label="View Portfolio"><img id="hero-img" alt=""></a></figure>
       <button class="down" id="down" aria-label="소개글로 내려가기"><svg viewBox="0 0 30 16" fill="none" stroke="#000" stroke-width="1.4"><path d="M1 1l14 14L29 1"/></svg></button>
     </div>
     <div class="bio" id="bio"></div>
@@ -193,7 +197,7 @@ const WORKS = [
 const SHOW_INFO = false;
 
 /* 인포 페이지 대표 사진 */
-const HERO = ['images/trajectory/03.jpg',1920,2400];
+const HERO = ['images/info/hero.jpg',2400,1920];
 
 /* View Portfolio — 선별 사진 (임시로 20장). [작업 id, 사진 번호(1부터)] */
 const SELECTED = [
@@ -205,9 +209,9 @@ const SELECTED = [
 
 /* 작가 소개글 — 줄글. 아직 확정 전이라 임시 문장이에요. 문단마다 한 줄씩. */
 const BIO = [
-  "I'm Na Yun Ju, and I photograph fashion, beauty and people. I like building small staged worlds out of colour, light and texture, then leaving one gesture or one surface to carry the mood of the whole frame.",
-  "I've worked with Pakbae Studio (2024–2025) and Jangdukhwa Studio (2025–2026).",
-  '패션, 뷰티, 인물을 찍는 나윤주입니다. 색과 빛, 질감으로 작은 무대 같은 장면을 만들고, 몸짓 하나나 표면 하나가 장면 전체의 분위기를 끌고 가게 두는 걸 좋아해요.',
+  'Na Yun Ju is a photographer working across fashion, beauty and portraiture. Her pictures are small staged worlds, built out of colour, light and texture, where a single gesture or surface is left to carry the mood of the whole frame.',
+  'She has worked with Pakbae Studio (2024–2025) and Jangdukhwa Studio (2025–2026).',
+  '패션, 뷰티, 인물을 찍습니다. 색과 빛, 질감으로 작은 무대 같은 장면을 만듭니다.',
 ];
 
 /* ── 이하 동작 코드 ── */
@@ -256,7 +260,10 @@ function openWork(id,start){
   const w=id==='portfolio'?PORTFOLIO:WORKS.find(x=>x.id===id); if(!w||!w.images.length) return false;
   cur=w;
   $('vcap').innerHTML=SHOW_INFO?`<span class="${ko(label(w)).trim()}">${esc(label(w))}</span>`:'';
-  $('thumbs').innerHTML=w.images.map((im,k)=>`<button data-k="${k}" aria-label="${k+1}"><img src="${esc(im.src)}" alt="" loading="lazy"></button>`).join('');
+  /* 1~3장씩 묶기 — 정해진 리듬을 돌려 쓰므로 새로고침해도 배치가 같아요 */
+  const GROUP=[2,1,1,3,1,2,1,1,2,3,1,1], tb=k=>`<button data-k="${k}" aria-label="${k+1}"><img src="${esc(w.images[k].src)}" alt="" loading="lazy"></button>`;
+  let html='',k=0,g=0; while(k<w.images.length){ const n=Math.min(GROUP[g++%GROUP.length],w.images.length-k); html+='<div class="tg">'+Array.from({length:n},(_,j)=>tb(k+j)).join('')+'</div>'; k+=n; }
+  $('thumbs').innerHTML=html;
   thumbs(false);
   $('viewer').classList.add('on'); document.body.style.overflow='hidden';
   show(start||0); return true;
