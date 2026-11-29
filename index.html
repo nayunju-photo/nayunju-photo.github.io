@@ -12,358 +12,255 @@
 <meta property="og:type" content="website">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Courier+Prime&family=Figtree:wght@800&display=swap" rel="stylesheet">
+<!-- 영문: Archivo (Franklin Gothic 계열 그로테스크, 폭 조절 가능) -->
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,300..800&display=swap" rel="stylesheet">
 <!-- 한글: Pretendard -->
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
 <style>
 /*
-VOICE: quiet and expensive — a gallery wall label, not a feed. Text steps back, photographs lead.
-IDEA: minititle.com's typewriter captions over varied image groups, cut down to one photographer.
-PICTURE: the photographs; each work gets its own composition on the 10-column grid.
-COLOUR and TYPE: white paper, black ink. Courier Prime 13/20 for Latin, Pretendard for Hangul, Outfit wordmark.
-LAYOUT: 10 columns, 20px gutters; caption row (credits · client/title · number) over each group; full-screen viewer.
+VOICE: quiet and expensive — photographs lead, type is a label.
+IDEA: DoBeDo Represents — black top bar, bold uppercase grotesque, one image at a time with page numbers at the sides.
+COLOUR and TYPE: white paper, black ink, black header bar. Archivo for Latin (Franklin Gothic stand-in), Pretendard for Hangul.
 */
-:root{color-scheme:light;--bg:#fff;--ink:#111;--mute:#9a9a9a;--g:20px;--head:64px}
+:root{color-scheme:light;--bg:#fff;--ink:#000;--mute:#8a8a8a;--g:20px;--head:50px;
+  --sans:"Archivo","Pretendard","Pretendard Sub",-apple-system,"Helvetica Neue",Arial,sans-serif}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:13px/20px "Courier Prime","Nimbus Mono PS","Courier New","Pretendard","Pretendard Sub",monospace;overflow-x:clip;-webkit-font-smoothing:antialiased}
-.ko{font-family:"Pretendard","Pretendard Sub",-apple-system,sans-serif;letter-spacing:-.01em}
+html{scroll-padding-top:var(--head)}
+body{margin:0;padding-top:var(--head);background:var(--bg);color:var(--ink);font:400 14px/1.5 var(--sans);overflow-x:clip;-webkit-font-smoothing:antialiased}
+.ko{word-break:keep-all;font-family:"Pretendard","Pretendard Sub",-apple-system,sans-serif;letter-spacing:-.01em}
 a{color:inherit;text-decoration:none}
 a,button,.post{cursor:pointer}
-button{font:inherit;color:inherit;background:none;border:0;padding:0}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;text-transform:inherit;letter-spacing:inherit}
 :focus{outline:none}
 :focus-visible{outline:1px solid var(--mute);outline-offset:4px}
-.grid{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));column-gap:var(--g)}
-/* header */
-.nav{position:sticky;top:0;z-index:20;height:var(--head);padding:30px var(--g) 0;background:var(--bg)}
-.logo{display:inline-block;margin:56px var(--g) 64px;font:800 34px/1 "Figtree",system-ui,sans-serif;letter-spacing:-.06em}
+.up{text-transform:uppercase;font-weight:700;letter-spacing:.035em}
+
+/* ── 상단 바 (DoBeDo 참고) ── */
+.nav{position:fixed;top:0;left:0;right:0;z-index:40;height:var(--head);background:#000;color:#fff;
+  display:grid;grid-template-columns:1fr auto 1fr;align-items:center;padding:0 15px;font-size:14px;line-height:1}
+.nav .l{justify-self:start}.nav .r{justify-self:end}
+.nav .brand{font-size:16px;letter-spacing:.02em;white-space:nowrap;text-transform:uppercase}
+.nav .brand b{font-weight:800}
+.nav .brand span{font-weight:300;letter-spacing:.14em;margin-left:.45em}
+
 .page{display:none}.page.on{display:block;animation:in .5s ease}
 @keyframes in{from{opacity:0}to{opacity:1}}
-/* feed */
-.feed{padding:0 var(--g) 220px;display:flex;flex-direction:column;gap:150px}
-.meta{position:sticky;top:var(--head);z-index:1;padding-bottom:20px}
-.meta .c{grid-column:3/6}.meta .t{grid-column:6/9;display:flex;flex-wrap:wrap;column-gap:3em}.meta .n{grid-column:9/10}
-.pics{position:relative;z-index:2;align-items:center}
-.pics figure{margin:0;overflow:hidden}
-.pics img{display:block;width:100%;height:auto;opacity:0;transition:opacity .8s ease}
-.pics img.ok{opacity:1}
-/* 메인: 흩어진 배치 (Webber 참고) */
-.feed.scatter{padding:0 0 140px}
-.scat{position:relative}
-.stile{position:absolute;display:block}
-.stile img{display:block;width:100%;object-fit:cover;opacity:0;transition:opacity .6s ease}
-.stile img.ok{opacity:1}
-.stile{transition:opacity .35s ease}
-.feed.hov .stile:not(.on){opacity:.12}
-.sidx,.scap{position:absolute;left:0;font-size:11px;line-height:15px;white-space:nowrap;opacity:0;transition:opacity .25s;pointer-events:none}
-.sidx{bottom:100%;margin-bottom:5px}.scap{top:100%;margin-top:6px}
-.stile.on .sidx,.stile.on .scap{opacity:1}
-@media (hover:none){.scap{opacity:1}.sidx{display:none}}
-/* 메인: 줄맞춤 (A와 B의 중간) — 자르지 않고 원본 비율, 한 줄 폭을 꽉 채움 */
-.feed.rows{display:flex;flex-direction:column;gap:44px;padding-bottom:160px}
-.jrow{display:flex;justify-content:center;align-items:flex-start}
-.jt img{display:block;width:100%;object-fit:cover;opacity:0;transition:opacity .8s ease}
-.jt img.ok{opacity:1}
-.jt .cap{display:flex;gap:1.6em;margin-top:8px}
-.jt .cap .cn{margin-left:auto}
-/* 메인: 여백형 그리드 (DoBeDo 참고) */
-.feed.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));column-gap:clamp(24px,4vw,72px);row-gap:clamp(64px,7vw,120px);align-items:center;padding-bottom:160px}
+
+/* ── 메인: 여백형 그리드 ── */
+.feed{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));column-gap:clamp(24px,4vw,72px);row-gap:clamp(64px,7vw,120px);align-items:center;padding:clamp(72px,8vw,120px) var(--g) 160px}
 .card{display:flex;flex-direction:column;align-items:center}
 .card figure{margin:0;overflow:hidden}
-.card img,.tile img{display:block;width:100%;height:auto;opacity:0;transition:opacity .8s ease}
-.card img.ok,.tile img.ok{opacity:1}
+.card img{display:block;width:100%;height:auto;opacity:0;transition:opacity .8s ease}
+.card img.ok{opacity:1}
 .card .cap{display:flex;gap:1.6em;justify-content:center;flex-wrap:wrap;margin-top:14px;text-align:center}
-.cap .cc:empty,.cap .ct:empty{display:none}
-.card .cap .cc{margin-right:2.2em}
-/* 메인: 꽉 찬 모자이크 (Pakbae 참고) */
-.feed.mosaic{display:flex;flex-direction:column;gap:6px;padding:0 0 160px}
-.mrow{display:grid;gap:6px}
-.mrow.n1{grid-template-columns:1fr;height:min(52vw,86vh)}
-.mrow.n2{grid-template-columns:1fr 1fr;height:min(44vw,86vh)}
-.mrow.n3{grid-template-columns:repeat(3,1fr);height:min(34vw,72vh)}
-.tile{position:relative;overflow:hidden}
-.tile img{width:100%;height:100%;object-fit:cover;transition:opacity .8s ease,transform 1.2s cubic-bezier(.2,.6,.2,1)}
-.tile .cap{position:absolute;left:0;right:0;bottom:0;display:flex;gap:1.6em;padding:14px 16px;color:#fff;background:linear-gradient(transparent,rgba(0,0,0,.35));opacity:0;transition:opacity .3s}
-.tile .cap .cn{margin-left:auto}
-.tile:hover .cap{opacity:1}.tile:hover img.ok{transform:scale(1.015)}
-/* viewer */
+
+/* ── 상세 보기: 한 장씩, 양옆에 이전·다음 번호 ── */
 .viewer{position:fixed;inset:0;z-index:50;background:var(--bg);display:none}
 .viewer.on{display:block;animation:in .4s ease}
-.vbar{position:absolute;top:0;left:0;right:0;padding:16px var(--g) 0;z-index:3}
-.vbar .x{grid-column:1/2;justify-self:start}
-.vbar .c{grid-column:2/5}
-.vbar .t{grid-column:5/8;display:flex;flex-wrap:wrap;column-gap:3em}
-.vbar .i{grid-column:8/9;justify-self:start}
-.vbar .n{grid-column:9/10}
-.stage{position:absolute;left:var(--g);right:var(--g);top:110px;bottom:var(--g);display:flex;align-items:flex-start;justify-content:flex-start}
-.stage.two{gap:var(--g)}.stage.two img{max-width:calc(50% - var(--g)/2)}
+.vbar{position:absolute;top:0;left:0;right:0;height:var(--head);padding:0 15px;display:flex;align-items:center;justify-content:space-between;z-index:5;font-size:14px;line-height:1}
+.stage{position:absolute;left:90px;right:90px;top:80px;bottom:80px;display:flex;align-items:center;justify-content:center}
 .stage img{display:block;max-width:100%;max-height:100%;width:auto;height:auto;user-select:none;-webkit-user-drag:none;animation:in .5s ease}
-.hit{position:absolute;top:100px;bottom:0;width:50%;z-index:2}
+.hit{position:absolute;top:var(--head);bottom:0;width:50%;z-index:2}
 .hit.prev{left:0;cursor:w-resize}.hit.next{right:0;cursor:e-resize}
-.thumbs{position:absolute;inset:100px 0 0;z-index:4;background:var(--bg);overflow-y:auto;padding:10px var(--g) 60px;display:none;row-gap:44px;align-items:end;align-content:start}
+.pn{position:absolute;top:50%;transform:translateY(-50%);z-index:3;font-size:11px;font-weight:700;line-height:1;pointer-events:none}
+.pn.prev{left:30px}.pn.next{right:30px}
+.vcap{position:absolute;left:15px;bottom:18px;z-index:3;font-size:14px}
+.vcap:empty{display:none}
+.thumbs{position:absolute;inset:var(--head) 0 0;z-index:4;background:var(--bg);overflow-y:auto;padding:30px var(--g) 80px;display:none;
+  grid-template-columns:repeat(6,minmax(0,1fr));column-gap:var(--g);row-gap:40px;align-items:end;align-content:start}
 .thumbs.on{display:grid;animation:in .3s ease}
-.thumbs button{grid-column:span 2;text-align:left;display:block;color:var(--mute)}
+.thumbs button{text-align:left;display:block;font-size:11px;font-weight:700;color:var(--mute)}
 .thumbs button img{display:block;width:100%;height:auto;margin-bottom:8px}
-.thumbs button.on{color:var(--ink)}
-/* info */
-.info{padding:0 var(--g) 220px;row-gap:56px}
-.info .intro{grid-column:3/9;max-width:620px}.info .intro p{margin:0 0 8px}.mute{color:var(--mute)}
-.info dl{grid-column:3/9;margin:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));column-gap:var(--g);row-gap:4px}
-.info dt{color:var(--mute)}.info dd{margin:0;grid-column:span 3}
-.foot{padding:0 var(--g) 28px;color:var(--mute)}
-.foot span{white-space:nowrap}
+.thumbs button.on,.thumbs button:hover{color:var(--ink)}
+
+/* ── 인포 (Dick Jewell 페이지 참고) ── */
+.hero{min-height:calc(100svh - var(--head));display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);align-items:center;column-gap:4vw;padding:60px clamp(20px,4vw,48px) 90px clamp(20px,10vw,140px);position:relative}
+.hero h1{margin:0;font-weight:700;font-stretch:75%;font-variation-settings:"wdth" 75;font-size:clamp(40px,4.6vw,60px);line-height:1;letter-spacing:.03em;text-transform:uppercase}
+.hero .vp{display:inline-block;margin-top:12px;font-size:16px;line-height:1.2;padding-bottom:1px;border-bottom:3px solid var(--ink)}
+.hero figure{margin:0;justify-self:end;display:flex;justify-content:flex-end}
+.hero figure img{display:block;max-width:100%;max-height:calc(100svh - var(--head) - 150px);width:auto;height:auto}
+.down{position:absolute;left:50%;bottom:22px;transform:translateX(-50%);padding:8px}
+.down svg{display:block;width:30px;height:16px}
+.bio{max-width:560px;margin:0 auto;padding:110px var(--g) 0;font-size:18px;line-height:1.55}
+.bio p{margin:0 0 1.5em}
+.bio p.ko{font-size:16px;line-height:1.75}
+.contact{max-width:560px;margin:0 auto;padding:40px var(--g) 160px;display:flex;flex-wrap:wrap;gap:6px 28px;font-size:14px}
+.contact .r{margin-left:auto}
+.foot{padding:0 15px 24px;color:var(--mute);font-size:11px;text-transform:uppercase;letter-spacing:.06em}
+
+@media (hover:hover){.nav a:hover,.vbar button:hover,.contact a:hover{opacity:.6}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
-/* small screens: like the reference, one lead image per work */
+
+/* ── 작은 화면 ── */
 @media (max-width:760px){
-  :root{--g:16px;--head:56px}
-  .grid{grid-template-columns:repeat(4,minmax(0,1fr))}
-  .nav{padding-top:24px}
-  .logo{margin:40px var(--g) 44px;font-size:22px}
-  .feed.grid{grid-template-columns:repeat(2,minmax(0,1fr));column-gap:16px;row-gap:56px}
-  .mrow.n3,.mrow.n2{grid-template-columns:1fr 1fr;height:auto}.mrow.n1{height:auto}.mrow .tile{aspect-ratio:4/5}.mrow.n1 .tile{aspect-ratio:4/3}
-  .mrow.n3 .tile:nth-child(3){grid-column:1/3;aspect-ratio:4/3}
-  .feed.rows{gap:28px}.jt .cap{font-size:11px;line-height:16px;gap:.8em;margin-top:6px}.jt .cap .cc{display:none}
-  .tile .cap{opacity:1;font-size:11px;line-height:16px;padding:10px;gap:1em}.tile .cap .cc{display:none}
-  .card .cap{column-gap:.9em;row-gap:0;font-size:12px;line-height:18px;margin-top:10px}
-  .foot span{white-space:nowrap}
-  .feed{gap:96px}
-  .meta{position:static}
-  .meta .c{grid-column:1/4}.meta .n{grid-column:4/5;justify-self:end}.meta .t{grid-column:1/4;grid-row:2}
-  .pics figure{display:none}
-  .pics figure.lead{display:block;grid-column:1/5!important}
-  .vbar{padding-top:14px}
-  .vbar .c,.vbar .n{display:none}
-  .vbar .x{grid-column:1/2}.vbar .t{grid-column:2/4}.vbar .i{grid-column:4/5;justify-self:end}
-  .vbar .i::after{content:" / " attr(data-total)}
-    .stage{top:90px;align-items:center}
-  .hit,.thumbs{top:80px}.thumbs{inset:80px 0 0}
-  .info .intro,.info dl{grid-column:1/5}.info dl{grid-template-columns:7em 1fr}.info dd{grid-column:auto}
+  :root{--g:16px;--head:46px}
+  .nav{font-size:12px;padding:0 12px}
+  .nav .brand{font-size:12px}.nav .brand span{letter-spacing:.08em;margin-left:.35em}
+  .feed{grid-template-columns:repeat(2,minmax(0,1fr));column-gap:16px;row-gap:56px;padding-top:56px}
+  .vbar{font-size:12px;padding:0 12px}
+  .stage{left:36px;right:36px;top:70px;bottom:70px}
+  .pn.prev{left:12px}.pn.next{right:12px}
+  .thumbs{grid-template-columns:repeat(3,minmax(0,1fr));row-gap:28px}
+  .hero{grid-template-columns:1fr;row-gap:36px;align-content:center;padding:48px 20px 80px}
+  .hero figure{justify-self:stretch}
+  .hero figure img{max-height:62svh;margin:0 auto}
+  .bio{padding-top:72px;font-size:16px}.bio p.ko{font-size:15px}
+  .contact{flex-direction:column}.contact .r{margin-left:0}
 }
 </style>
 </head>
 <body>
 
-<header class="nav grid">
-  <a href="#work">Work</a>
-  <a href="#info">Info</a>
+<header class="nav up">
+  <a class="l" href="#work">Work</a>
+  <a class="brand" href="#work" aria-label="Na Yun Ju — Photographer"><b>Na Yun Ju</b><span>Photographer</span></a>
+  <a class="r" href="#info">Info</a>
 </header>
-
-<a class="logo" href="#work" aria-label="na yun ju — Work">na yun ju</a>
 
 <main>
   <section class="page" id="p-work"><div class="feed" id="feed"></div></section>
+
   <section class="page" id="p-info">
-    <div class="info grid">
-      <div class="intro"><p id="intro"></p><p class="ko" id="intro-ko"></p></div>
-      <dl>
-        <dt>Experience</dt><dd>Jangdukhwa Studio, <a href="https://www.instagram.com/jangdukhwa/" target="_blank" rel="noopener">@jangdukhwa</a> <span class="mute">2025–2026</span><br>Pakbae Studio, <a href="https://www.instagram.com/pakbae/" target="_blank" rel="noopener">@pakbae</a> <span class="mute">2024–2025</span></dd>
-      </dl>
-      <dl>
-        <dt>Instagram</dt><dd><a href="https://www.instagram.com/aao.oaq/" target="_blank" rel="noopener">@aao.oaq</a></dd>
-        <dt>Email</dt><dd><a href="mailto:nayunju0192@gmail.com">nayunju0192@gmail.com</a></dd>
-        <dt>Phone</dt><dd><a href="tel:+821083170461">+82 10 8317 0461</a></dd>
-      </dl>
+    <div class="hero">
+      <div>
+        <h1>Na Yun Ju</h1>
+        <a class="vp up" href="#portfolio">View Portfolio</a>
+      </div>
+      <figure><img id="hero-img" alt=""></figure>
+      <button class="down" id="down" aria-label="소개글로 내려가기"><svg viewBox="0 0 30 16" fill="none" stroke="#000" stroke-width="1.4"><path d="M1 1l14 14L29 1"/></svg></button>
+    </div>
+    <div class="bio" id="bio"></div>
+    <div class="contact">
+      <a href="https://www.instagram.com/aao.oaq/" target="_blank" rel="noopener">@aao.oaq</a>
+      <a href="mailto:nayunju0192@gmail.com">nayunju0192@gmail.com</a>
+      <a class="r" href="tel:+821083170461">+82 10 8317 0461</a>
     </div>
   </section>
 </main>
 
-<footer class="foot grid"><span>© na yun ju</span></footer>
+<footer class="foot">© Na Yun Ju</footer>
 
 <div class="viewer" id="viewer" role="dialog" aria-modal="true" aria-label="Work viewer">
-  <div class="vbar grid">
-    <button class="x" id="close">× Close</button>
-    <span class="c" id="v-credits"></span>
-    <span class="t" id="v-title"></span>
-    <button class="i" id="v-idx" title="All images"></button>
-    <span class="n" id="v-total"></span>
+  <div class="vbar up">
+    <button id="close" title="닫기">Na Yun Ju</button>
+    <button id="viewall">View All</button>
   </div>
   <div class="stage" id="stage"></div>
+  <span class="pn prev" id="pprev"></span>
+  <span class="pn next" id="pnext"></span>
+  <div class="vcap" id="vcap"></div>
   <div class="hit prev" id="hprev" aria-hidden="true"></div>
   <div class="hit next" id="hnext" aria-hidden="true"></div>
-  <div class="thumbs grid" id="thumbs"></div>
+  <div class="thumbs" id="thumbs"></div>
 </div>
 
 <script>
 {
 /* ════════════════ 작업물 데이터 ════════════════
-   위에서부터 순서대로 메인에 나옵니다. 번호(01, 02…)는 순서대로 자동으로 붙어요.
-   category: 작업 분류(영문) — 메인 사진 위 왼쪽, 상세 페이지 왼쪽에 나와요  예) 'Fashion'
-   credits : 상세 크레딧 줄들 — 상세 페이지에서 분류 아래에 나와요   예) ['Model — Name', 'Styling — Name']
-   client  : 클라이언트/매체명       예) 'Magazine A'
-   title   : 작업명                 예) 'Sleepwalker'
-   layout  : 메인 배치 (아래 LAYOUTS 이름 중 하나)
-   images  : [사진 경로, 가로px, 세로px] 목록 — 첫 번째가 대표 사진이에요.
-             메인 오른쪽 숫자 = 실제로 넣은 사진 장수 (사진이 없으면 0).
-   ph      : 사진이 오기 전 빈 자리 비율(가로/세로). 사진을 넣으면 지워도 됩니다.
+   위에서부터 순서대로 메인에 나옵니다.
+   category / title / client / credits 는 지금은 화면에 안 나와요 (아래 SHOW_INFO 참고).
+   images : [사진 경로, 가로px, 세로px] 목록 — 첫 번째가 메인 대표 사진이에요.
  */
 const WORKS = [
-  {id:'mirror', category:'Fashion', title:'Through the Mirror', client:'', credits:[], layout:'t343',  // 2026.11 · 폴더: mirror
+  {id:'mirror', category:'Fashion', title:'Through the Mirror', client:'', credits:[],  // 2026.11 · 폴더: mirror
    images:[['images/mirror/01.jpg',2400,1920],['images/mirror/02.jpg',2400,1920],['images/mirror/03.jpg',2400,1920],['images/mirror/04.jpg',2400,1920],['images/mirror/05.jpg',2400,1920],['images/mirror/06.jpg',2400,1920],['images/mirror/07.jpg',2400,1920],['images/mirror/08.jpg',2400,1920],['images/mirror/09.jpg',1920,2400],['images/mirror/10.jpg',2400,1920],['images/mirror/11.jpg',1920,2400],['images/mirror/12.jpg',2400,1920],['images/mirror/13.jpg',1920,2400],['images/mirror/14.jpg',2400,1920],['images/mirror/15.jpg',2400,1920]]},
-  {id:'the-human-paper', category:'', title:'The Human Paper', client:'', credits:[], layout:'t343',  // 2026.10 · 폴더: the-human-paper
+  {id:'the-human-paper', category:'', title:'The Human Paper', client:'', credits:[],  // 2026.10 · 폴더: the-human-paper
    images:[['images/the-human-paper/01.jpg',2400,1799],['images/the-human-paper/02.jpg',2400,1519],['images/the-human-paper/03.jpg',2400,1432],['images/the-human-paper/04.jpg',2400,1501],['images/the-human-paper/05.jpg',2400,1521],['images/the-human-paper/06.jpg',2400,1567],['images/the-human-paper/07.jpg',2400,1920]]},
-  {id:'trajectory', category:'', title:'Trajectory', client:'', credits:[], layout:'t343',  // 2026.09 · 폴더: trajectory
+  {id:'trajectory', category:'', title:'Trajectory', client:'', credits:[],  // 2026.09 · 폴더: trajectory
    images:[['images/trajectory/01.jpg',1920,2400],['images/trajectory/02.jpg',1920,2400],['images/trajectory/03.jpg',1920,2400],['images/trajectory/04.jpg',1920,2400],['images/trajectory/05.jpg',1920,2400],['images/trajectory/06.jpg',1920,2400],['images/trajectory/07.jpg',1920,2400],['images/trajectory/08.jpg',2400,1350]]},
-  {id:'zoo', category:'', title:'', client:'', credits:[], layout:'t343',  // 2026.07 · 폴더: zoo
+  {id:'zoo', category:'', title:'', client:'', credits:[],  // 2026.07 · 폴더: zoo
    images:[['images/zoo/01.jpg',2400,1920],['images/zoo/02.jpg',1920,2400],['images/zoo/03.jpg',1800,2400],['images/zoo/04.jpg',2400,1920],['images/zoo/05.jpg',1920,2400],['images/zoo/06.jpg',2400,1920],['images/zoo/07.jpg',2400,1920],['images/zoo/08.jpg',1920,2400],['images/zoo/09.jpg',1920,2400],['images/zoo/10.jpg',2400,1920],['images/zoo/11.jpg',1920,2400],['images/zoo/12.jpg',1920,2400],['images/zoo/13.jpg',1800,2400],['images/zoo/14.jpg',2400,1800],['images/zoo/15.jpg',1800,2400]]},
-  {id:'alice', category:'', title:'', client:'', credits:[], layout:'t343',  // 2026.02 · 폴더: alice
+  {id:'alice', category:'', title:'', client:'', credits:[],  // 2026.02 · 폴더: alice
    images:[['images/alice/01.jpg',1920,2400],['images/alice/02.jpg',1920,2400],['images/alice/03.jpg',1920,2400],['images/alice/04.jpg',1920,2400]]},
-  {id:'square-flower', category:'', title:'Square Flower', client:'', credits:[], layout:'t343',  // 2025.11 · 폴더: square-flower
+  {id:'square-flower', category:'', title:'Square Flower', client:'', credits:[],  // 2025.11 · 폴더: square-flower
    images:[['images/square-flower/01.jpg',2400,1920],['images/square-flower/02.jpg',2400,1920],['images/square-flower/03.jpg',2400,1920],['images/square-flower/04.jpg',2400,1920],['images/square-flower/05.jpg',2400,1920],['images/square-flower/06.jpg',2400,1920],['images/square-flower/07.jpg',2400,1920],['images/square-flower/08.jpg',2400,1920],['images/square-flower/09.jpg',2400,1920],['images/square-flower/10.jpg',2400,1920]]},
-  {id:'20', category:'', title:'', client:'', credits:[], layout:'t343',  // 2025 · 폴더: 20
+  {id:'20', category:'', title:'', client:'', credits:[],  // 2025 · 폴더: 20
    images:[['images/20/01.jpg',2186,1224],['images/20/02.jpg',2400,1600],['images/20/03.jpg',2400,1600],['images/20/04.jpg',1920,2400],['images/20/05.jpg',2400,1920],['images/20/06.jpg',2400,1920],['images/20/07.jpg',2400,1920],['images/20/08.jpg',2400,1920],['images/20/09.jpg',1920,2400]]},
   // ↓ 상업 작업 (폴더: 상업)
-  {id:'hiss', category:'Commercial', title:'', client:'HISS', credits:[], layout:'t343',  // 상업 · 폴더: 상업/HISS
+  {id:'hiss', category:'Commercial', title:'', client:'HISS', credits:[],  // 상업 · 폴더: 상업/HISS
    images:[['images/hiss/01.jpg',590,782],['images/hiss/02.jpg',709,886],['images/hiss/03.jpg',1800,2400],['images/hiss/04.jpg',1800,2400]]},
-  {id:'ald4', category:'Commercial', title:'', client:'ald4', credits:[], layout:'t343',  // 상업 · 폴더: 상업/ald4
+  {id:'ald4', category:'Commercial', title:'', client:'ald4', credits:[],  // 상업 · 폴더: 상업/ald4
    images:[['images/ald4/01.jpg',1920,2400],['images/ald4/02.jpg',1920,2400],['images/ald4/03.jpg',2400,1920],['images/ald4/04.jpg',2400,1920],['images/ald4/05.jpg',2400,1920],['images/ald4/06.jpg',1920,2400],['images/ald4/07.jpg',1920,2400]]},
-  {id:'baek-ayeon', category:'Commercial', title:'', client:'백아연', credits:[], layout:'t343',  // 상업 · 폴더: 상업/백아연
+  {id:'baek-ayeon', category:'Commercial', title:'', client:'백아연', credits:[],  // 상업 · 폴더: 상업/백아연
    images:[['images/baek-ayeon/01.jpg',1920,2400],['images/baek-ayeon/02.jpg',1920,2400],['images/baek-ayeon/03.jpg',1920,2400],['images/baek-ayeon/04.jpg',1920,2400],['images/baek-ayeon/05.jpg',2400,1920],['images/baek-ayeon/06.jpg',1920,2400],['images/baek-ayeon/07.jpg',1920,2400]]},
-  {id:'barbie', category:'Commercial', title:'', client:'바비인형', credits:[], layout:'t343',  // 상업 · 폴더: 상업/바비인형
+  {id:'barbie', category:'Commercial', title:'', client:'바비인형', credits:[],  // 상업 · 폴더: 상업/바비인형
    images:[['images/barbie/01.jpg',1805,2400],['images/barbie/02.jpg',785,589],['images/barbie/03.jpg',1840,2400],['images/barbie/04.jpg',1824,2400]]},
 ];
-const INTRO = 'I photograph fashion, beauty and portraits, building small staged worlds out of color, light and texture.';
-const INTRO_KO = '패션, 뷰티, 인물을 찍습니다. 색과 빛, 질감으로 작은 무대 같은 장면을 만듭니다.';
 
-/* 메인 배치: [시작 칸, 차지하는 칸 수] — 10칸 그리드, 레퍼런스(minititle) 실측값 */
-const LAYOUTS = {
-  single:[[3,6]],                         // 가운데 한 장
-  t343:  [[1,3],[4,4],[8,3]],             // 작은·큰·작은
-  t433:  [[1,4],[5,3],[8,3]],             // 큰·작은·작은
-  t2422: [[1,2],[3,4],[7,2],[9,2]],       // 작은·큰·작은·작은
-  t2242: [[1,2],[3,2],[5,4],[9,2]],       // 작은·작은·큰·작은
-  t4222: [[1,4],[5,2],[7,2],[9,2]],       // 큰·작은·작은·작은
-};
+/* 작업물 정보(분류·작업명·장수) 표시 — 지금은 숨김. 다시 보이게 하려면 true 로 */
+const SHOW_INFO = false;
+
+/* 인포 페이지 대표 사진 */
+const HERO = ['images/trajectory/03.jpg',1920,2400];
+
+/* View Portfolio — 선별 사진 (임시로 8장). [작업 id, 사진 번호(1부터)] */
+const SELECTED = [
+  ['mirror',11], ['trajectory',3], ['zoo',2], ['the-human-paper',4],
+  ['square-flower',4], ['zoo',11], ['alice',4], ['baek-ayeon',2],
+];
+
+/* 작가 소개글 — 줄글. 아직 확정 전이라 임시 문장이에요. 문단마다 한 줄씩. */
+const BIO = [
+  'Na Yun Ju is a photographer working across fashion, beauty and portraiture. Her pictures are small staged worlds, built out of colour, light and texture, where a single gesture or surface is left to carry the mood of the whole frame.',
+  'She has worked with Pakbae Studio (2024–2025) and Jangdukhwa Studio (2025–2026).',
+  '패션, 뷰티, 인물을 찍습니다. 색과 빛, 질감으로 작은 무대 같은 장면을 만듭니다.',
+];
 
 /* ── 이하 동작 코드 ── */
-WORKS.forEach(w=>{ if(!w.images) w.images=w.ph.map(r=>({r})); w.images=w.images.map(x=>typeof x==='string'?{src:x}:Array.isArray(x)?{src:x[0],w:x[1],h:x[2]}:x); });
-const TONES=[['#d9d3cb','#8d8479'],['#c8ccca','#5d6461'],['#dcd6ce','#9b8f82'],['#c3c7cc','#4c535c'],['#d6cdbf','#7a6c5b'],['#cfc6be','#625650']];
-const cache={};
-function ph(wi,ii,r){
-  const k=wi+'-'+ii; if(cache[k]) return cache[k];
-  const t=TONES[(wi+ii)%TONES.length],W=1200,H=Math.round(W/r);
-  const a=(wi*37+ii*53)%100,b=(wi*19+ii*71)%100;
-  const svg=`<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}"><defs><radialGradient id="g" cx="${20+a*.6}%" cy="${15+b*.5}%" r="100%"><stop offset="0" stop-color="${t[0]}"/><stop offset="1" stop-color="${t[1]}"/></radialGradient></defs><rect width="100%" height="100%" fill="url(#g)"/></svg>`;
-  return cache[k]='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(svg);
-}
-const src=(w,i)=>w.images[i].src||ph(WORKS.indexOf(w),i,w.images[i].r);
+const norm=x=>typeof x==='string'?{src:x}:Array.isArray(x)?{src:x[0],w:x[1],h:x[2]}:x;
+WORKS.forEach(w=>{ w.images=(w.images||[]).map(norm); });
+const PORTFOLIO={id:'portfolio',title:'',client:'',category:'',credits:[],
+  images:SELECTED.map(([id,n])=>{const w=WORKS.find(x=>x.id===id); return w&&w.images[n-1];}).filter(Boolean)};
+
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const ko=s=>/[ㄱ-힝]/.test(s)?' ko':'';
-const num=i=>String(i+1).padStart(2,'0');
 const $=id=>document.getElementById(id);
-const lines=a=>a.map(x=>`<span class="${ko(x).trim()}">${esc(x)}</span>`).join('<br>');
+const ratio=w=>{const x=w.images[0]; return x&&x.w&&x.h?x.w/x.h:.8;};
+const label=w=>[w.category,w.client,w.title].filter(Boolean).join('  ');
+const fade=root=>root.querySelectorAll('img').forEach(im=>{const ok=()=>im.classList.add('ok'); im.complete?ok():im.addEventListener('load',ok);});
 
-/* 메인 — 보기 방식: 'scatter'(흩어진 배치, 기본 · Webber 참고) · 'rows'(줄맞춤) · 'grid'(여백형 그리드) · 'mosaic'(꽉 찬 모자이크) · 'list'(이전 한 줄씩 보기) */
-let MAIN = 'grid';
-const cnt=w=>w.images.filter(x=>x.src&&!x.draft).length;
-const ratio=(w,i)=>{const x=w.images[i]; return x.r||(x.w&&x.h?x.w/x.h:.8);};
-const head=w=>[w.client,w.title].filter(Boolean).join('  ');
-const cap=(w)=>`<div class="cap"><span class="cc">${esc(w.category||'')}</span><span class="ct${ko(head(w))}">${esc(head(w))}</span><span class="cn">${cnt(w)}</span></div>`;
-const PW=[74,58,86,64,78,56], LW=[96,82,100,88];   // 그리드: 사진 폭(%) 리듬 — 세로/가로 사진별
-const ROWS=[2,1,3];                               // 모자이크: 한 줄에 들어가는 작업 수 반복
-const ROWN_D=[3,2,3,2], ROWN_M=[2,1];             // 줄맞춤: 한 줄에 들어가는 작업 수 반복 (데스크톱 / 모바일)
-function layoutRows(){
-  const f=$('feed'); if(MAIN!=='rows') return;
-  const mob=innerWidth<760, W=document.documentElement.clientWidth-(mob?32:40), gap=mob?10:16, maxH=innerHeight*(mob?.62:.72), pat=mob?ROWN_M:ROWN_D;
-  let i=0,k=0,out='';
-  while(i<WORKS.length){
-    const n=Math.min(pat[k++%pat.length],WORKS.length-i), ws=WORKS.slice(i,i+n);
-    const rs=ws.map(w=>ratio(w,0)), h=Math.min((W-gap*(n-1))/rs.reduce((a,b)=>a+b,0),maxH);
-    out+=`<div class="jrow" style="gap:${gap}px">`+ws.map((w,j)=>`<article class="post jt" data-id="${esc(w.id)}" tabindex="0" style="width:${Math.floor(rs[j]*h)}px"><img src="${src(w,0)}" alt="" loading="lazy" data-i="0" style="height:${Math.floor(h)}px">${cap(w)}</article>`).join('')+'</div>';
-    i+=n;
-  }
-  f.innerHTML=out;
-  f.querySelectorAll('img').forEach(im=>{const ok=()=>im.classList.add('ok'); im.complete?ok():im.addEventListener('load',ok);});
-}
-/* D안: 흩어진 배치 (Webber 참고)
-   - 모든 사진 높이를 같게, 줄마다 위치를 엇갈리게 놓아요.
-   - 마우스를 올리면 나머지는 흐려지고, 좌우로 움직이면 그 작업의 다른 사진이 넘어가요. 누르면 상세 페이지로. */
-const SC_D=[[4.5,16],[0,7.5],[4.5,15],[1,10.5],[4.5,13],[0,8.5]];   // 데스크톱: 18칸 중 시작 위치(줄마다)
-const SC_M=[[0,3.2],[1.4],[0.3,3.4],[2]];                            // 모바일: 6칸 중 시작 위치
-function layoutScatter(){
-  const f=$('feed'); if(MAIN!=='scatter') return;
-  const mob=innerWidth<760, cols=mob?6:18, pad=mob?16:20, W=document.documentElement.clientWidth-pad*2;
-  const H=mob?Math.round(innerWidth*.34):Math.round(Math.min(Math.max(innerWidth*.14,140),260)), gap=Math.round(H*(mob?.42:.34));
-  const pat=mob?SC_M:SC_D, cw=W/cols;
-  let i=0,r=0,html='';
-  while(i<WORKS.length){
-    const row=pat[r%pat.length];
-    row.forEach(c=>{ if(i>=WORKS.length) return;
-      const w=WORKS[i], wd=Math.round(ratio(w,0)*H), left=Math.round(pad+Math.max(0,Math.min(c*cw,W-wd)));
-      html+=`<article class="post stile" data-id="${esc(w.id)}" data-w="${i}" tabindex="0" style="left:${left}px;top:${r*(H+gap)}px;width:${wd}px">
-        <span class="sidx"><b>1</b>/${w.images.length}</span>
-        <img src="${src(w,0)}" alt="" loading="lazy" data-i="0" style="height:${H}px">
-        <span class="scap">${esc([w.category,w.title].filter(Boolean).join(', '))}</span></article>`;
-      i++; });
-    r++;
-  }
-  f.innerHTML=`<div class="scat" style="height:${r*(H+gap)}px">${html}</div>`;
-  f.querySelectorAll('img').forEach(im=>{const ok=()=>im.classList.add('ok'); im.complete?ok():im.addEventListener('load',ok);});
-  f.querySelectorAll('.stile').forEach(t=>{
-    const w=WORKS[+t.dataset.w], im=t.querySelector('img'), b=t.querySelector('.sidx b'), n=w.images.length;
-    t.addEventListener('mouseenter',()=>{ f.classList.add('hov'); t.classList.add('on'); w.images.forEach((_,k)=>{const x=new Image(); x.src=src(w,k);}); });
-    t.addEventListener('mouseleave',()=>{ f.classList.remove('hov'); t.classList.remove('on'); im.src=src(w,0); im.dataset.i=0; b.textContent=1; });
-    t.addEventListener('mousemove',e=>{ const r=t.getBoundingClientRect(), k=Math.min(n-1,Math.max(0,Math.floor((e.clientX-r.left)/r.width*n)));
-      if(+im.dataset.i!==k){ im.src=src(w,k); im.dataset.i=k; b.textContent=k+1; } });
-  });
-}
-let lastW=innerWidth; addEventListener('resize',()=>{ if(Math.abs(innerWidth-lastW)>20){ lastW=innerWidth; layoutRows(); layoutScatter(); } });
+/* 메인 그리드 — 사진 폭(%) 리듬: 세로 사진 / 가로 사진 */
+const PW=[74,58,86,64,78,56], LW=[96,82,100,88];
 function renderFeed(){
-  const f=$('feed'); f.className='feed '+MAIN; document.body.dataset.main=MAIN;
-  if(MAIN==='scatter'){ layoutScatter(); return; }
-  if(MAIN==='rows'){ f.innerHTML=''; layoutRows(); return; }
-  if(MAIN==='grid'){
-    let p=0,l=0;
-    f.innerHTML=WORKS.map(w=>{const r=ratio(w,0),wd=r>=1?LW[l++%LW.length]:PW[p++%PW.length];
-      return `<article class="post card" data-id="${esc(w.id)}" tabindex="0"><figure style="width:${wd}%"><img src="${src(w,0)}" alt="" loading="lazy" data-i="0"></figure>${cap(w)}</article>`;}).join('');
-  } else if(MAIN==='mosaic'){
-    let i=0,k=0,out='';
-    while(i<WORKS.length){ let n=Math.min(ROWS[k++%ROWS.length],WORKS.length-i);
-      out+=`<div class="mrow n${n}">`+WORKS.slice(i,i+n).map(w=>`<article class="post tile" data-id="${esc(w.id)}" tabindex="0"><img src="${src(w,0)}" alt="" loading="lazy" data-i="0">${cap(w)}</article>`).join('')+'</div>'; i+=n; }
-    f.innerHTML=out;
-  } else {
-    f.innerHTML=WORKS.map(w=>{
-      const L=LAYOUTS[w.layout]||LAYOUTS.single;
-      const lead=L.reduce((m,c,i)=>c[1]>L[m][1]?i:m,0);
-      const head=[w.client,w.title].filter(Boolean).map(x=>`<span class="${ko(x).trim()}">${esc(x)}</span>`).join('');
-      return `<article class="post" data-id="${esc(w.id)}" tabindex="0">
-        <div class="meta grid"><span class="c">${esc(w.category||'')}</span><span class="t">${head}</span><span class="n">${cnt(w)}</span></div>
-        <div class="pics grid">${L.map((c,k)=>k<w.images.length?`<figure class="${k===lead?'lead':''}" style="grid-column:${c[0]}/span ${c[1]}"><img src="${src(w,k)}" alt="" loading="lazy" data-i="${k}"></figure>`:'').join('')}</div>
-      </article>`;}).join('');
-  }
-  f.querySelectorAll('img').forEach(im=>{const ok=()=>im.classList.add('ok'); im.complete?ok():im.addEventListener('load',ok);});
+  let p=0,l=0;
+  $('feed').innerHTML=WORKS.filter(w=>w.images.length).map(w=>{
+    const wd=ratio(w)>=1?LW[l++%LW.length]:PW[p++%PW.length];
+    const cap=SHOW_INFO?`<div class="cap"><span class="${ko(label(w)).trim()}">${esc(label(w))}</span><span>${w.images.length}</span></div>`:'';
+    return `<article class="post card" data-id="${esc(w.id)}" tabindex="0"><figure style="width:${wd}%"><img src="${esc(w.images[0].src)}" alt="" loading="lazy"></figure>${cap}</article>`;
+  }).join('');
+  fade($('feed'));
 }
 renderFeed();
-/*PREVIEW_TOGGLE*/
-$('intro').textContent=INTRO; $('intro-ko').textContent=INTRO_KO;
 
-/* 뷰어 */
+/* 인포 */
+$('hero-img').src=HERO[0]; $('hero-img').width=HERO[1]; $('hero-img').height=HERO[2];
+$('bio').innerHTML=BIO.map(t=>`<p class="${ko(t).trim()}">${esc(t)}</p>`).join('');
+$('down').onclick=()=>$('bio').scrollIntoView({behavior:'smooth'});
+
+/* 상세 보기 */
 let cur=null,idx=0;
-/* 상세 보기: 데스크톱은 두 장씩(1–2, 3–4 …), 모바일은 한 장씩 */
-const per=()=>innerWidth>=760?2:1;
 function show(i){
-  const n=cur.images.length, p=per(), pages=Math.ceil(n/p);
-  const pg=((Math.floor(i/p))%pages+pages)%pages; idx=pg*p;
-  const ks=[idx,idx+1].slice(0,p).filter(k=>k<n);
-  $('stage').className='stage'+(ks.length>1?' two':'');
-  $('stage').innerHTML=ks.map(k=>`<img src="${src(cur,k)}" alt="">`).join('');
-  $('v-idx').textContent=ks.length>1?`${ks[0]+1}–${ks[1]+1}`:idx+1;
-  [idx+p,idx+p+1,idx-p,idx-p+1].forEach(j=>{const im=new Image(); im.src=src(cur,(j+n)%n);});
-  document.querySelectorAll('#thumbs button').forEach((b,k)=>b.classList.toggle('on',ks.includes(k)));
+  const n=cur.images.length; idx=((i%n)+n)%n;
+  $('stage').innerHTML=`<img src="${esc(cur.images[idx].src)}" alt="">`;
+  const one=n<2;
+  $('pprev').textContent=one?'':((idx-1+n)%n)+1;
+  $('pnext').textContent=one?'':((idx+1)%n)+1;
+  [idx+1,idx-1,idx+2].forEach(j=>{const im=new Image(); im.src=cur.images[(j+n)%n].src;});
+  document.querySelectorAll('#thumbs button').forEach((b,k)=>b.classList.toggle('on',k===idx));
 }
-const step=d=>show(idx+d*per());
+function thumbs(on){ $('thumbs').classList.toggle('on',on); $('viewall').textContent=on?'Back to Slideshow':'View All'; }
 function openWork(id,start){
-  const w=WORKS.find(x=>x.id===id); if(!w) return false;
-  cur=w; const n=w.images.length;
-  $('v-credits').innerHTML=lines([w.category,...w.credits].filter(Boolean));
-  $('v-title').innerHTML=[w.client,w.title].filter(Boolean).map(x=>`<span class="${ko(x).trim()}">${esc(x)}</span>`).join('');
-  $('v-total').textContent=n; $('v-idx').dataset.total=n;
-  $('thumbs').innerHTML=w.images.map((_,k)=>`<button data-k="${k}"><img src="${src(w,k)}" alt="" loading="lazy">${k+1}</button>`).join('');
-  $('thumbs').classList.remove('on');
+  const w=id==='portfolio'?PORTFOLIO:WORKS.find(x=>x.id===id); if(!w||!w.images.length) return false;
+  cur=w;
+  $('vcap').innerHTML=SHOW_INFO?`<span class="${ko(label(w)).trim()}">${esc(label(w))}</span>`:'';
+  $('thumbs').innerHTML=w.images.map((im,k)=>`<button data-k="${k}"><img src="${esc(im.src)}" alt="" loading="lazy">${k+1}</button>`).join('');
+  thumbs(false);
   $('viewer').classList.add('on'); document.body.style.overflow='hidden';
   show(start||0); return true;
 }
 function closeWork(){ $('viewer').classList.remove('on'); document.body.style.overflow=''; cur=null; }
 
-/* 라우팅: #work #info #c01 … */
+/* 라우팅: #work #info #portfolio #작업id */
 let lastPage='work',memo={},pendingStart=0;
 function route(){
   const h=location.hash.slice(1)||'work';
@@ -372,31 +269,31 @@ function route(){
     const prev=lastPage; if(h!==prev) memo[prev]=scrollY;
     document.querySelectorAll('.page').forEach(p=>p.classList.toggle('on',p.id==='p-'+h));
     lastPage=h; if(h!==prev) scrollTo(0,memo[h]||0);
-  } else if(!openWork(h,pendingStart)) location.hash='work';
+  } else {
+    if(h==='portfolio'&&lastPage!=='info'){ lastPage='info'; document.querySelectorAll('.page').forEach(p=>p.classList.toggle('on',p.id==='p-info')); }
+    if(!openWork(h,pendingStart)) location.hash='work';
+  }
   pendingStart=0;
 }
 function go(id,start){ pendingStart=start||0; if(location.hash==='#'+id) route(); else location.hash=id; }
 const back=()=>{ location.hash=lastPage; };
 
-document.addEventListener('click',e=>{
-  const p=e.target.closest('.post'); if(!p) return;
-  const im=e.target.closest('img[data-i]'); go(p.dataset.id, im?+im.dataset.i:0);
-});
+document.addEventListener('click',e=>{ const p=e.target.closest('.post'); if(p) go(p.dataset.id); });
 document.addEventListener('keydown',e=>{
   if(cur){
-    if(e.key==='ArrowRight') step(1);
-    else if(e.key==='ArrowLeft') step(-1);
-    else if(e.key==='Escape') $('thumbs').classList.contains('on')?$('thumbs').classList.remove('on'):back();
+    if(e.key==='ArrowRight') show(idx+1);
+    else if(e.key==='ArrowLeft') show(idx-1);
+    else if(e.key==='Escape') $('thumbs').classList.contains('on')?thumbs(false):back();
   } else if(e.key==='Enter'){ const p=e.target.closest('.post'); if(p) go(p.dataset.id); }
 });
 $('close').onclick=back;
-$('hprev').onclick=()=>step(-1);
-$('hnext').onclick=()=>step(1);
-$('v-idx').onclick=()=>$('thumbs').classList.toggle('on');
-$('thumbs').onclick=e=>{const b=e.target.closest('button'); if(b){show(+b.dataset.k); $('thumbs').classList.remove('on');}};
+$('viewall').onclick=()=>thumbs(!$('thumbs').classList.contains('on'));
+$('hprev').onclick=()=>show(idx-1);
+$('hnext').onclick=()=>show(idx+1);
+$('thumbs').onclick=e=>{const b=e.target.closest('button'); if(b){ show(+b.dataset.k); thumbs(false); }};
 let sx=null;
 $('viewer').addEventListener('touchstart',e=>{sx=e.touches[0].clientX},{passive:true});
-$('viewer').addEventListener('touchend',e=>{if(sx===null)return; const dx=e.changedTouches[0].clientX-sx; if(Math.abs(dx)>40) step(dx<0?1:-1); sx=null;});
+$('viewer').addEventListener('touchend',e=>{if(sx===null)return; const dx=e.changedTouches[0].clientX-sx; if(Math.abs(dx)>40) show(idx+(dx<0?1:-1)); sx=null;});
 
 addEventListener('hashchange',route);
 route();
