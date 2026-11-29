@@ -74,7 +74,7 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;text-transf
 .thumbs .tg{display:flex;gap:max(8px,.75vw);align-items:center}
 .thumbs button{display:block;transition:opacity .25s}
 .thumbs button img{display:block;height:var(--th);width:auto}
-@media (hover:hover){.thumbs:hover button:not(:hover){opacity:.45}}
+@media (hover:hover){.thumbs:has(button:hover) button:not(:hover){opacity:.45}}   /* 사진 위에 있을 때만 나머지가 흐려짐 */
 
 /* ── 인포 (Dick Jewell 페이지 참고) ── */
 .hero{min-height:calc(100svh - var(--head));display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);align-items:center;column-gap:4vw;padding:60px clamp(20px,4vw,48px) 90px clamp(20px,10vw,140px);position:relative}
