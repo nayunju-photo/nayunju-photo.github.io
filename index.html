@@ -92,7 +92,12 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;text-transf
 .down svg{display:block;width:30px;height:16px}
 .bio{max-width:560px;margin:0 auto;padding:110px var(--g) 0;font-size:18px;line-height:1.55}
 .bio p{margin:0 0 1.5em}
-.bio p.ko{font-size:16px;line-height:1.75}
+.bio p.ko{font-size:16px;line-height:1.85;text-align:justify;text-justify:inter-character}
+.cv{max-width:560px;margin:0 auto;padding:56px var(--g) 0;font-size:13px;line-height:1.6}
+.cv section+section{margin-top:32px}
+.cv h2{margin:0 0 12px;font-size:12px;letter-spacing:.06em}
+.cv .row{display:grid;grid-template-columns:130px 1fr;column-gap:16px}
+.cv .y{color:var(--mute);font-variant-numeric:tabular-nums;white-space:nowrap}
 .contact{max-width:560px;margin:0 auto;padding:40px var(--g) 160px;display:flex;flex-wrap:wrap;gap:6px 28px;font-size:14px}
 .contact .r{margin-left:auto}
 .foot{padding:0 15px 24px;color:var(--mute);font-size:11px;text-transform:uppercase;letter-spacing:.06em}
@@ -114,6 +119,7 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;text-transf
   .hero figure{justify-self:stretch}
   .hero figure img{max-height:62svh;margin:0 auto}
   .bio{padding-top:72px;font-size:16px}.bio p.ko{font-size:15px}
+  .cv{padding-top:44px}.cv .row{grid-template-columns:112px 1fr;column-gap:12px}
   .contact{flex-direction:column}.contact .r{margin-left:0}
 }
 </style>
@@ -139,6 +145,7 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;text-transf
       <button class="down" id="down" aria-label="소개글로 내려가기"><svg viewBox="0 0 30 16" fill="none" stroke="#000" stroke-width="1.4"><path d="M1 1l14 14L29 1"/></svg></button>
     </div>
     <div class="bio" id="bio"></div>
+    <div class="cv" id="cv"></div>
     <div class="contact">
       <a href="https://www.instagram.com/aao.oaq/" target="_blank" rel="noopener">@aao.oaq</a>
       <a href="mailto:nayunju0192@gmail.com">nayunju0192@gmail.com</a>
@@ -228,11 +235,25 @@ const SHOW_INFO = false;
 /* 인포 페이지 대표 사진 */
 const HERO = ['images/info/hero.jpg',2400,1920];
 
-/* 작가 소개글 — 줄글. 아직 확정 전이라 임시 문장이에요. 문단마다 한 줄씩. */
+/* 작가 소개글 — 한글, 양끝정렬. 배열 한 칸 = 한 문단, 문단 안 줄바꿈은 \n */
 const BIO = [
-  'Na Yun Ju is a photographer working across fashion, beauty and portraiture. Her pictures are small staged worlds, built out of colour, light and texture, where a single gesture or surface is left to carry the mood of the whole frame.',
-  'She has worked with Pakbae Studio (2024–2025) and Jangdukhwa Studio (2025–2026).',
-  '패션, 뷰티, 인물을 찍습니다. 색과 빛, 질감으로 작은 무대 같은 장면을 만듭니다.',
+  '글 쓰는 작가를 꿈꿨을 때부터 나의 주제는 늘 동화였다. 종이처럼 찢어지는 하늘, 거인과 초인들, 다른 시공간 속에 존재하는 또 다른 나. 현실 너머의 존재들을 동경하고 좇아 시각 작업으로 표현한다.',
+  '작업의 시안은 일상 중에 떠오른다. 집에 있던 오래된 인형이 눈에 띄면 그 인형은 다음 사진의 소품이 된다. 그래서 사진 속 소품 대부분은 집에서 가져온 것들이다. 여행을 하다 주변 풍경과 이질적인 공간을 발견할 때는 모델이 없더라도 사진으로 남겨 추후 작업의 배경으로 쓰곤 한다. 이 외에는 어릴 때 즐겨 보던 동화책이나 판타지 영화를 보며 영감을 얻기도 한다.',
+  '책과 영화의 주인공들은 각각의 결말이 있지만 내 사진 속 인물들은 결말이 없다. 그들은 프레임 안의 장면에서 영원히 살아가고 있다. 그래서 나는 박제된 연출보다 시시각각 달라지는 햇빛과 현장의 흐름에 따라 사진을 유연하게 풀어나가는 것을 좋아한다.\n정형화되지 않은 패션 또한 나의 시선과 작업을 잇는 강력한 매개체가 되어 준다. 나는 완벽하지 않은 것들이 만들어내는 무질서의 아름다움을 추구한다.',
+];
+
+/* 약력 — 소개글 아래. [연도, 내용] */
+const CV = [
+  ['Experience', [
+    ['2026 – Present', 'Na Yun Ju Studio'],
+    ['2025 – 2026.05', 'Photography Assistant, Jangdukhwa Studio'],
+    ['2024 – 2025', 'Photography Assistant, Pakbae Studio'],
+  ]],
+  ['Selected Works', [
+    ['2026', 'HISS – BLUE (Album Jacket Photography)'],
+    ['2026', 'DOUBLE LOVERS X ALPHA DRIVE ONE (Photography)'],
+    ['2026', 'Baek A Yeon – 들어봐 (Album Jacket Photography)'],
+  ]],
 ];
 
 /* ── 이하 동작 코드 ── */
@@ -263,7 +284,8 @@ renderFeed();
 
 /* 인포 */
 $('hero-img').src=HERO[0]; $('hero-img').width=HERO[1]; $('hero-img').height=HERO[2];
-$('bio').innerHTML=BIO.map(t=>`<p class="${ko(t).trim()}">${esc(t)}</p>`).join('');
+$('bio').innerHTML=BIO.map(t=>`<p class="${ko(t).trim()}">${esc(t).replace(/\n/g,'<br>')}</p>`).join('');
+$('cv').innerHTML=CV.map(([h,rows])=>`<section><h2 class="up">${esc(h)}</h2>${rows.map(([y,t])=>`<div class="row"><span class="y">${esc(y)}</span><span class="${ko(t).trim()}">${esc(t)}</span></div>`).join('')}</section>`).join('');
 $('down').onclick=()=>$('bio').scrollIntoView({behavior:'smooth'});
 
 /* 상세 보기 — 한 화면에 1~3장 (단독 / 떨어지게 / 붙여서) */
