@@ -60,7 +60,8 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;text-transf
 .viewer.on{display:block;animation:in .4s ease}
 .vbar{position:absolute;top:0;left:0;right:0;height:var(--head);padding:0 15px;display:flex;align-items:center;justify-content:space-between;z-index:5;font-size:14px;line-height:1}
 .stage{position:absolute;left:90px;right:90px;top:80px;bottom:80px;display:flex;align-items:center;justify-content:center}
-.stage img{display:block;max-width:100%;max-height:100%;width:auto;height:auto;user-select:none;-webkit-user-drag:none;animation:in .5s ease}
+.stage .sl{display:flex;align-items:center;justify-content:center;animation:in .5s ease}
+.stage img{display:block;flex:none;user-select:none;-webkit-user-drag:none}
 .hit{position:absolute;top:var(--head);bottom:0;width:50%;z-index:2}
 .hit.prev{left:0;cursor:w-resize}.hit.next{right:0;cursor:e-resize}
 .pn{position:absolute;top:50%;transform:translateY(-50%);z-index:3;font-family:var(--display);font-size:11px;font-weight:600;line-height:1;pointer-events:none}
@@ -72,6 +73,7 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;text-transf
   flex-wrap:wrap;justify-content:space-around;align-items:center;align-content:flex-start;column-gap:4.5vw;row-gap:calc(var(--th)*.42)}
 .thumbs.on{display:flex;animation:in .3s ease}
 .thumbs .tg{display:flex;gap:max(8px,.75vw);align-items:center}
+.thumbs .tg.j{gap:0}
 .thumbs button{display:block;transition:opacity .25s}
 .thumbs button img{display:block;height:var(--th);width:auto}
 @media (hover:hover){.thumbs:has(button:hover) button:not(:hover){opacity:.45}}   /* 사진 위에 있을 때만 나머지가 흐려짐 */
@@ -164,34 +166,60 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;text-transf
 <script>
 {
 /* ════════════════ 작업물 데이터 ════════════════
-   위에서부터 순서대로 메인에 나옵니다.
-   category / title / client / credits 는 지금은 화면에 안 나와요 (아래 SHOW_INFO 참고).
-   images : [사진 경로, 가로px, 세로px] 목록 — 첫 번째가 메인 대표 사진이에요.
+   위에서부터 순서대로 메인에 나옵니다 (레이아웃 기준 PDF 순서).
+   cover  : 메인에 나오는 대표 사진 (작업 폴더의 '대표' 사진)
+   slides : 상세 페이지에서 한 화면에 함께 보이는 사진 묶음, 순서대로
+            'single' = 단독 / 'gap' = 중간에 떨어지게 같이 / 'join' = 붙여서 같이 / 'join-small' = 붙여서, 다른 것보다 작게
+            사진 하나 = [경로, 가로px, 세로px]
+   title  : 지금은 화면에 안 나와요 (아래 SHOW_INFO 참고).
  */
 const WORKS = [
-  {id:'mirror', category:'Fashion', title:'Through the Mirror', client:'', credits:[],  // 2026.11 · 폴더: mirror
-   images:[['images/mirror/01.jpg',2400,1920],['images/mirror/02.jpg',2400,1920],['images/mirror/03.jpg',2400,1920],['images/mirror/04.jpg',2400,1920],['images/mirror/05.jpg',2400,1920],['images/mirror/06.jpg',2400,1920],['images/mirror/07.jpg',2400,1920],['images/mirror/08.jpg',2400,1920],['images/mirror/09.jpg',1920,2400],['images/mirror/10.jpg',2400,1920],['images/mirror/11.jpg',1920,2400],['images/mirror/12.jpg',2400,1920],['images/mirror/13.jpg',1920,2400],['images/mirror/14.jpg',2400,1920],['images/mirror/15.jpg',2400,1920]]},
-  {id:'the-human-paper', category:'', title:'The Human Paper', client:'', credits:[],  // 2026.10 · 폴더: the-human-paper
-   images:[['images/the-human-paper/01.jpg',2400,1799],['images/the-human-paper/02.jpg',2400,1519],['images/the-human-paper/03.jpg',2400,1432],['images/the-human-paper/04.jpg',2400,1501],['images/the-human-paper/05.jpg',2400,1521],['images/the-human-paper/06.jpg',2400,1567],['images/the-human-paper/07.jpg',2400,1920]]},
-  {id:'trajectory', category:'', title:'Trajectory', client:'', credits:[],  // 2026.09 · 폴더: trajectory
-   images:[['images/trajectory/01.jpg',1920,2400],['images/trajectory/02.jpg',1920,2400],['images/trajectory/03.jpg',1920,2400],['images/trajectory/04.jpg',1920,2400],['images/trajectory/05.jpg',1920,2400],['images/trajectory/06.jpg',1920,2400],['images/trajectory/07.jpg',1920,2400],['images/trajectory/08.jpg',2400,1350]]},
-  {id:'zoo', category:'', title:'', client:'', credits:[],  // 2026.07 · 폴더: zoo
-   images:[['images/zoo/01.jpg',2400,1920],['images/zoo/02.jpg',1920,2400],['images/zoo/03.jpg',1800,2400],['images/zoo/04.jpg',2400,1920],['images/zoo/05.jpg',1920,2400],['images/zoo/06.jpg',2400,1920],['images/zoo/07.jpg',2400,1920],['images/zoo/08.jpg',1920,2400],['images/zoo/09.jpg',1920,2400],['images/zoo/10.jpg',2400,1920],['images/zoo/11.jpg',1920,2400],['images/zoo/12.jpg',1920,2400],['images/zoo/13.jpg',1800,2400],['images/zoo/14.jpg',2400,1800],['images/zoo/15.jpg',1800,2400]]},
-  {id:'alice', category:'', title:'', client:'', credits:[],  // 2026.02 · 폴더: alice
-   images:[['images/alice/01.jpg',1920,2400],['images/alice/02.jpg',1920,2400],['images/alice/03.jpg',1920,2400],['images/alice/04.jpg',1920,2400]]},
-  {id:'square-flower', category:'', title:'Square Flower', client:'', credits:[],  // 2025.11 · 폴더: square-flower
-   images:[['images/square-flower/01.jpg',2400,1920],['images/square-flower/02.jpg',2400,1920],['images/square-flower/03.jpg',2400,1920],['images/square-flower/04.jpg',2400,1920],['images/square-flower/05.jpg',2400,1920],['images/square-flower/06.jpg',2400,1920],['images/square-flower/07.jpg',2400,1920],['images/square-flower/08.jpg',2400,1920],['images/square-flower/09.jpg',2400,1920],['images/square-flower/10.jpg',2400,1920]]},
-  {id:'20', category:'', title:'', client:'', credits:[],  // 2025 · 폴더: 20
-   images:[['images/20/01.jpg',2186,1224],['images/20/02.jpg',2400,1600],['images/20/03.jpg',2400,1600],['images/20/04.jpg',1920,2400],['images/20/05.jpg',2400,1920],['images/20/06.jpg',2400,1920],['images/20/07.jpg',2400,1920],['images/20/08.jpg',2400,1920],['images/20/09.jpg',1920,2400]]},
-  // ↓ 상업 작업 (폴더: 상업)
-  {id:'hiss', category:'Commercial', title:'', client:'HISS', credits:[],  // 상업 · 폴더: 상업/HISS
-   images:[['images/hiss/01.jpg',590,782],['images/hiss/02.jpg',709,886],['images/hiss/03.jpg',1800,2400],['images/hiss/04.jpg',1800,2400]]},
-  {id:'ald4', category:'Commercial', title:'', client:'ald4', credits:[],  // 상업 · 폴더: 상업/ald4
-   images:[['images/ald4/01.jpg',1920,2400],['images/ald4/02.jpg',1920,2400],['images/ald4/03.jpg',2400,1920],['images/ald4/04.jpg',2400,1920],['images/ald4/05.jpg',2400,1920],['images/ald4/06.jpg',1920,2400],['images/ald4/07.jpg',1920,2400]]},
-  {id:'baek-ayeon', category:'Commercial', title:'', client:'백아연', credits:[],  // 상업 · 폴더: 상업/백아연
-   images:[['images/baek-ayeon/01.jpg',1920,2400],['images/baek-ayeon/02.jpg',1920,2400],['images/baek-ayeon/03.jpg',1920,2400],['images/baek-ayeon/04.jpg',1920,2400],['images/baek-ayeon/05.jpg',2400,1920],['images/baek-ayeon/06.jpg',1920,2400],['images/baek-ayeon/07.jpg',1920,2400]]},
-  {id:'barbie', category:'Commercial', title:'', client:'바비인형', credits:[],  // 상업 · 폴더: 상업/바비인형
-   images:[['images/barbie/01.jpg',1805,2400],['images/barbie/02.jpg',785,589],['images/barbie/03.jpg',1840,2400],['images/barbie/04.jpg',1824,2400]]},
+  {id:'mirror', title:'Mirror Mirror on the Wall', cover:['images/mirror/01.jpg',2400,1920],
+   slides:[['single',[['images/mirror/01.jpg',2400,1920]]],['single',[['images/mirror/02.jpg',2400,1920]]],['single',[['images/mirror/03.jpg',2400,1920]]],['single',[['images/mirror/04.jpg',2400,1920]]],['single',[['images/mirror/05.jpg',2400,1920]]],['join',[['images/mirror/06.jpg',2400,1920],['images/mirror/07.jpg',2400,1920]]],['join',[['images/mirror/08.jpg',2400,1920],['images/mirror/09.jpg',1920,2400]]],['single',[['images/mirror/10.jpg',1920,2400]]],['single',[['images/mirror/11.jpg',2400,1920]]],['gap',[['images/mirror/12.jpg',1920,2400],['images/mirror/13.jpg',1920,2400]]],['join',[['images/mirror/14.jpg',2400,1920],['images/mirror/15.jpg',1920,2400]]]]},
+  {id:'paper-human', title:'The Paper Human', cover:['images/paper-human/01.jpg',2400,1799],
+   slides:[['single',[['images/paper-human/01.jpg',2400,1799]]],['single',[['images/paper-human/02.jpg',2400,1567]]],['single',[['images/paper-human/03.jpg',2400,1920]]],['single',[['images/paper-human/04.jpg',2400,1501]]],['single',[['images/paper-human/05.jpg',2400,1521]]],['single',[['images/paper-human/06.jpg',2400,1432]]],['single',[['images/paper-human/07.jpg',2400,1519]]]]},
+  {id:'alice', title:'Alice in Wonderland', cover:['images/alice/01.jpg',1920,2400],
+   slides:[['join',[['images/alice/01.jpg',1920,2400],['images/alice/02.jpg',1821,2400]]],['join',[['images/alice/03.jpg',1920,2400],['images/alice/04.jpg',1920,2400]]],['join-small',[['images/alice/05.jpg',1920,2400],['images/alice/06.jpg',1920,2400]]],['join',[['images/alice/07.jpg',1920,2400],['images/alice/08.jpg',1920,2400]]],['single',[['images/alice/09.jpg',1920,2400]]]]},
+  {id:'dear-shadow', title:'Dear Shadow', cover:['images/dear-shadow/01.jpg',1805,2400],
+   slides:[['single',[['images/dear-shadow/01.jpg',1805,2400]]],['join',[['images/dear-shadow/02.jpg',1824,2400],['images/dear-shadow/03.jpg',1840,2400]]]]},
+  {id:'trajectory', title:'The Trajectory of Time', cover:['images/trajectory/01.jpg',1920,2400],
+   slides:[['gap',[['images/trajectory/01.jpg',1920,2400],['images/trajectory/02.jpg',1920,2400]]],['single',[['images/trajectory/03.jpg',1920,2400]]],['gap',[['images/trajectory/04.jpg',1920,2400],['images/trajectory/05.jpg',1920,2400]]],['gap',[['images/trajectory/06.jpg',1920,2400],['images/trajectory/07.jpg',1920,2400]]],['gap',[['images/trajectory/08.jpg',2400,1920],['images/trajectory/09.jpg',2400,1920],['images/trajectory/10.jpg',2400,1920]]]]},
+  {id:'zoo', title:'Zoo', cover:['images/zoo/01.jpg',2400,1920],
+   slides:[['single',[['images/zoo/01.jpg',2400,1920]]],['gap',[['images/zoo/02.jpg',2400,1920],['images/zoo/03.jpg',2400,1800]]],['single',[['images/zoo/04.jpg',2400,1920]]],['gap',[['images/zoo/05.jpg',1920,2400],['images/zoo/06.jpg',1800,2400]]],['gap',[['images/zoo/07.jpg',1920,2400],['images/zoo/08.jpg',1920,2400]]],['single',[['images/zoo/09.jpg',2400,1920]]],['gap',[['images/zoo/10.jpg',1920,2400],['images/zoo/11.jpg',1920,2400]]],['gap',[['images/zoo/12.jpg',1920,2400],['images/zoo/13.jpg',1920,2400]]]]},
+  {id:'beauty-papers', title:'Beauty Papers', cover:['images/beauty-papers/01.jpg',2400,1921],
+   slides:[['gap',[['images/beauty-papers/01.jpg',2400,1921],['images/beauty-papers/02.jpg',1920,2400]]],['gap',[['images/beauty-papers/03.jpg',1920,2400],['images/beauty-papers/04.jpg',1920,2400]]],['gap',[['images/beauty-papers/05.jpg',1920,2400],['images/beauty-papers/06.jpg',1331,1664]]],['gap',[['images/beauty-papers/07.jpg',1920,2400],['images/beauty-papers/08.jpg',2400,1920]]],['gap',[['images/beauty-papers/09.jpg',994,1242],['images/beauty-papers/10.jpg',1920,2400]]]]},
+  {id:'square-flower', title:'Square Flower', cover:['images/square-flower/01.jpg',2400,1920],
+   slides:[['single',[['images/square-flower/01.jpg',2400,1920]]],['single',[['images/square-flower/02.jpg',2400,1920]]],['single',[['images/square-flower/03.jpg',2400,1920]]],['single',[['images/square-flower/04.jpg',2400,1920]]],['gap',[['images/square-flower/05.jpg',2400,2400],['images/square-flower/06.jpg',2400,1920]]],['single',[['images/square-flower/07.jpg',2400,1920]]],['single',[['images/square-flower/08.jpg',2400,1920]]],['single',[['images/square-flower/09.jpg',2400,1920]]],['gap',[['images/square-flower/10.jpg',2400,2400],['images/square-flower/11.jpg',2400,1920]]]]},
+  {id:'empty-love', title:'Empty Love', cover:['images/empty-love/01.jpg',2186,1224],
+   slides:[['single',[['images/empty-love/01.jpg',2186,1224]]],['single',[['images/empty-love/02.jpg',2400,1600]]],['single',[['images/empty-love/03.jpg',2400,1600]]],['single',[['images/empty-love/04.jpg',2400,1920]]],['single',[['images/empty-love/05.jpg',2400,1920]]],['single',[['images/empty-love/06.jpg',2400,1920]]],['single',[['images/empty-love/07.jpg',2400,1920]]]]},
+  {id:'untitled', title:'', cover:['images/untitled/01.jpg',2162,1214],
+   slides:[['single',[['images/untitled/01.jpg',2162,1214]]],['single',[['images/untitled/02.jpg',1232,822]]],['single',[['images/untitled/03.jpg',1246,834]]],['single',[['images/untitled/04.jpg',1998,1332]]],['single',[['images/untitled/05.jpg',1872,900]]]]},
+  {id:'baek-ayeon', title:'BAEK A YEON - 들어봐 (Digital Single Album)', cover:['images/baek-ayeon/01.jpg',1920,2400],
+   slides:[['join',[['images/baek-ayeon/01.jpg',1920,2400],['images/baek-ayeon/02.jpg',1920,2400]]],['single',[['images/baek-ayeon/03.jpg',2400,1920]]],['join',[['images/baek-ayeon/04.jpg',1920,2400],['images/baek-ayeon/05.jpg',1920,2400]]],['single',[['images/baek-ayeon/06.jpg',2400,1920]]],['join',[['images/baek-ayeon/07.jpg',1920,2400],['images/baek-ayeon/08.jpg',1920,2400]]],['single',[['images/baek-ayeon/09.jpg',1892,2400]]]]},
+  {id:'double-lovers', title:'DOUBLE LOVERS X ALPHA DRIVE ONE', cover:['images/double-lovers/01.jpg',1920,2400],
+   slides:[['single',[['images/double-lovers/01.jpg',1920,2400]]],['single',[['images/double-lovers/02.jpg',1920,2400]]],['single',[['images/double-lovers/03.jpg',2400,1920]]],['single',[['images/double-lovers/04.jpg',2400,1920]]],['single',[['images/double-lovers/05.jpg',1920,2400]]],['single',[['images/double-lovers/06.jpg',2400,1920]]],['single',[['images/double-lovers/07.jpg',1920,2400]]]]},
+  {id:'hiss', title:'Hiss - ALL BLUE (Full Album)', cover:['images/hiss/cover.jpg',590,782],
+   slides:[['join',[['images/hiss/01.jpg',1920,2400],['images/hiss/02.jpg',1800,2400]]],['join',[['images/hiss/03.jpg',709,886],['images/hiss/04.jpg',1800,2400]]]]},
+];
+
+/* View Portfolio — 선별 사진 18장 (레이아웃 기준 PDF 마지막 장 '대표사진' 순서, 마지막 두 쌍은 붙여서) */
+const PORTFOLIO_SLIDES = [
+  ['single',[['images/portfolio/01.jpg',2400,1567]]],
+  ['single',[['images/portfolio/02.jpg',2400,1920]]],
+  ['single',[['images/portfolio/03.jpg',2400,1519]]],
+  ['single',[['images/portfolio/04.jpg',2400,1521]]],
+  ['single',[['images/portfolio/05.jpg',1920,2400]]],
+  ['single',[['images/portfolio/06.jpg',1920,2400]]],
+  ['single',[['images/portfolio/07.jpg',2400,1920]]],
+  ['single',[['images/portfolio/08.jpg',2400,1920]]],
+  ['single',[['images/portfolio/09.jpg',2400,1920]]],
+  ['single',[['images/portfolio/10.jpg',2400,1920]]],
+  ['single',[['images/portfolio/11.jpg',1805,2400]]],
+  ['single',[['images/portfolio/12.jpg',1920,2400]]],
+  ['single',[['images/portfolio/13.jpg',1920,2400]]],
+  ['single',[['images/portfolio/14.jpg',1920,2400]]],
+  ['join',[['images/portfolio/15.jpg',1920,2400],['images/portfolio/16.jpg',1920,2400]]],
+  ['join',[['images/portfolio/17.jpg',1920,2400],['images/portfolio/18.jpg',1920,2400]]]
 ];
 
 /* 작업물 정보(분류·작업명·장수) 표시 — 지금은 숨김. 다시 보이게 하려면 true 로 */
@@ -199,22 +227,6 @@ const SHOW_INFO = false;
 
 /* 인포 페이지 대표 사진 */
 const HERO = ['images/info/hero.jpg',2400,1920];
-
-/* View Portfolio — 선별 사진 25장 (작업마다 2~3장, 임시). [작업 id, 사진 번호(1부터)]
-   같은 작업 사진은 연달아 적으면 VIEW ALL에서 한 묶음으로 붙어 보여요. */
-const SELECTED = [
-  ['mirror',11], ['mirror',9], ['mirror',1],
-  ['the-human-paper',1], ['the-human-paper',4],
-  ['trajectory',3], ['trajectory',5], ['trajectory',7],
-  ['zoo',2], ['zoo',11], ['zoo',4],
-  ['alice',4], ['alice',1],
-  ['square-flower',4], ['square-flower',2],
-  ['20',4], ['20',9],
-  ['hiss',3], ['hiss',4],
-  ['ald4',2], ['ald4',6],
-  ['baek-ayeon',2], ['baek-ayeon',3],
-  ['barbie',1], ['barbie',3],
-];
 
 /* 작가 소개글 — 줄글. 아직 확정 전이라 임시 문장이에요. 문단마다 한 줄씩. */
 const BIO = [
@@ -224,26 +236,26 @@ const BIO = [
 ];
 
 /* ── 이하 동작 코드 ── */
-const norm=x=>typeof x==='string'?{src:x}:Array.isArray(x)?{src:x[0],w:x[1],h:x[2]}:x;
-WORKS.forEach(w=>{ w.images=(w.images||[]).map(norm); });
-const PORTFOLIO={id:'portfolio',title:'',client:'',category:'',credits:[],
-  images:SELECTED.map(([id,n])=>{const w=WORKS.find(x=>x.id===id), im=w&&w.images[n-1]; return im&&{...im,grp:id};}).filter(Boolean)};
+const norm=x=>Array.isArray(x)?{src:x[0],w:x[1],h:x[2]}:x;
+const prep=sl=>sl.map(([mode,ims])=>({mode,ims:ims.map(norm)}));
+WORKS.forEach(w=>{ w.slides=prep(w.slides||[]); w.cover=norm(w.cover||w.slides[0].ims[0]); });
+const PORTFOLIO={id:'portfolio',title:'',slides:prep(PORTFOLIO_SLIDES)};
 
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const ko=s=>/[ㄱ-힝]/.test(s)?' ko':'';
 const $=id=>document.getElementById(id);
-const ratio=w=>{const x=w.images[0]; return x&&x.w&&x.h?x.w/x.h:.8;};
-const label=w=>[w.category,w.client,w.title].filter(Boolean).join('  ');
+const label=w=>w.title||'';
+const count=w=>w.slides.reduce((n,s)=>n+s.ims.length,0);
 const fade=root=>root.querySelectorAll('img').forEach(im=>{const ok=()=>im.classList.add('ok'); im.complete?ok():im.addEventListener('load',ok);});
 
 /* 메인 그리드 — 사진 폭(%) 리듬: 세로 사진 / 가로 사진 */
 const PW=[74,58,86,64,78,56], LW=[96,82,100,88];
 function renderFeed(){
   let p=0,l=0;
-  $('feed').innerHTML=WORKS.filter(w=>w.images.length).map(w=>{
-    const wd=ratio(w)>=1?LW[l++%LW.length]:PW[p++%PW.length];
-    const cap=SHOW_INFO?`<div class="cap"><span class="${ko(label(w)).trim()}">${esc(label(w))}</span><span>${w.images.length}</span></div>`:'';
-    return `<article class="post card" data-id="${esc(w.id)}" tabindex="0"><figure style="width:${wd}%"><img src="${esc(w.images[0].src)}" alt="" loading="lazy"></figure>${cap}</article>`;
+  $('feed').innerHTML=WORKS.filter(w=>w.slides.length).map(w=>{
+    const c=w.cover, wd=c.w/c.h>=1?LW[l++%LW.length]:PW[p++%PW.length];
+    const cap=SHOW_INFO?`<div class="cap"><span class="${ko(label(w)).trim()}">${esc(label(w))}</span><span>${count(w)}</span></div>`:'';
+    return `<article class="post card" data-id="${esc(w.id)}" tabindex="0"><figure style="width:${wd}%"><img src="${esc(c.src)}" width="${c.w}" height="${c.h}" alt="" loading="lazy"></figure>${cap}</article>`;
   }).join('');
   fade($('feed'));
 }
@@ -254,26 +266,43 @@ $('hero-img').src=HERO[0]; $('hero-img').width=HERO[1]; $('hero-img').height=HER
 $('bio').innerHTML=BIO.map(t=>`<p class="${ko(t).trim()}">${esc(t)}</p>`).join('');
 $('down').onclick=()=>$('bio').scrollIntoView({behavior:'smooth'});
 
-/* 상세 보기 */
+/* 상세 보기 — 한 화면에 1~3장 (단독 / 떨어지게 / 붙여서) */
+const GAP=()=>Math.round(Math.min(64,Math.max(20,innerWidth*.032)));   /* '떨어지게' 간격 */
+function layout(){
+  const box=$('stage'), sl=box.firstElementChild; if(!cur||!sl) return;
+  const s=cur.slides[idx], W=box.clientWidth, H=box.clientHeight;
+  const g=s.mode==='gap'?GAP():0, ar=s.ims.reduce((a,im)=>a+im.w/im.h,0);
+  let h=Math.min(H,(W-g*(s.ims.length-1))/ar);
+  if(s.mode==='join-small') h*=.72;   /* 다른 것들보다 작게 */
+  sl.style.gap=g+'px';
+  [...sl.children].forEach((im,j)=>{ const x=s.ims[j]; im.style.height=Math.floor(h)+'px'; im.style.width=Math.floor(h*x.w/x.h)+'px'; });
+}
 let cur=null,idx=0;
 function show(i){
-  const n=cur.images.length; idx=((i%n)+n)%n;
-  $('stage').innerHTML=`<img src="${esc(cur.images[idx].src)}" alt="">`;
+  const n=cur.slides.length; idx=((i%n)+n)%n;
+  $('stage').innerHTML=`<div class="sl">${cur.slides[idx].ims.map(im=>`<img src="${esc(im.src)}" alt="">`).join('')}</div>`;
+  layout();
   const one=n<2;
   $('pprev').textContent=one?'':((idx-1+n)%n)+1;
   $('pnext').textContent=one?'':((idx+1)%n)+1;
-  [idx+1,idx-1,idx+2].forEach(j=>{const im=new Image(); im.src=cur.images[(j+n)%n].src;});
+  [idx+1,idx-1].forEach(j=>cur.slides[(j+n)%n].ims.forEach(im=>{const p=new Image(); p.src=im.src;}));
 }
+addEventListener('resize',layout);
 function thumbs(on){ $('thumbs').classList.toggle('on',on); $('viewall').textContent=on?'Back':'View All'; }
 function openWork(id,start){
-  const w=id==='portfolio'?PORTFOLIO:WORKS.find(x=>x.id===id); if(!w||!w.images.length) return false;
+  const w=id==='portfolio'?PORTFOLIO:WORKS.find(x=>x.id===id); if(!w||!w.slides.length) return false;
   cur=w;
   $('vcap').innerHTML=SHOW_INFO?`<span class="${ko(label(w)).trim()}">${esc(label(w))}</span>`:'';
-  /* 1~3장씩 묶기 — 정해진 리듬을 돌려 쓰므로 새로고침해도 배치가 같아요 */
-  const GROUP=[2,1,1,3,1,2,1,1,2,3,1,1], tb=k=>`<button data-k="${k}" aria-label="${k+1}"><img src="${esc(w.images[k].src)}" alt="" loading="lazy"></button>`;
-  /* 포트폴리오는 같은 작업끼리 한 묶음, 나머지는 위 리듬대로 */
-  const same=k=>{let n=1; while(k+n<w.images.length&&w.images[k+n].grp===w.images[k].grp) n++; return n;};
-  let html='',k=0,g=0; while(k<w.images.length){ const n=w.images[k].grp?same(k):Math.min(GROUP[g++%GROUP.length],w.images.length-k); html+='<div class="tg">'+Array.from({length:n},(_,j)=>tb(k+j)).join('')+'</div>'; k+=n; }
+  /* VIEW ALL — 한 화면 묶음은 그대로 붙여 두고, 단독 사진은 1~3장씩 리듬대로 묶어 흩어 놓음 */
+  const GROUP=[2,1,1,3,1,2,1,1,2,3,1,1];
+  const tb=(k,im)=>`<button data-k="${k}" aria-label="${k+1}"><img src="${esc(im.src)}" alt="" loading="lazy"></button>`;
+  let html='',k=0,g=0;
+  while(k<w.slides.length){
+    if(w.slides[k].mode!=='single'){ html+=`<div class="tg${w.slides[k].mode.startsWith('join')?' j':''}">`+w.slides[k].ims.map(im=>tb(k,im)).join('')+'</div>'; k++; continue; }
+    let n=GROUP[g++%GROUP.length], part='';
+    while(n-- && k<w.slides.length && w.slides[k].mode==='single'){ part+=tb(k,w.slides[k].ims[0]); k++; }
+    html+='<div class="tg">'+part+'</div>';
+  }
   $('thumbs').innerHTML=html;
   thumbs(false);
   $('viewer').classList.add('on'); document.body.style.overflow='hidden';
