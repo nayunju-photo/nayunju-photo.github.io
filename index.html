@@ -53,23 +53,30 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;text-transf
 .card figure{margin:0;overflow:hidden}
 .card img{display:block;width:100%;height:auto;opacity:0;transition:opacity .8s ease}
 .card img.ok{opacity:1}
-.card .cap{display:flex;gap:1.6em;justify-content:center;flex-wrap:wrap;margin-top:14px;text-align:center}
+.card .cap{margin-top:16px;text-align:center;line-height:1.35;max-width:100%}
+.card .cap .d{display:block;font-size:13px;font-variant-numeric:tabular-nums}
+.card .cap .t{display:block;margin-top:5px;font-size:13px;font-weight:700;letter-spacing:.03em}
 
-/* ── 상세 보기: 한 장씩, 양옆에 이전·다음 번호 ── */
+/* ── 상세 보기: 사진은 왼쪽 위 기준, 위쪽에 Close · 날짜/작업명 · 페이지 ── */
 .viewer{position:fixed;inset:0;z-index:50;background:var(--bg);display:none}
 .viewer.on{display:block;animation:in .4s ease}
-.vbar{position:absolute;top:0;left:0;right:0;height:var(--head);padding:0 15px;display:flex;align-items:center;justify-content:space-between;z-index:5;font-size:14px;line-height:1}
-.stage{position:absolute;left:90px;right:90px;top:80px;bottom:80px;display:flex;align-items:center;justify-content:center}
-.stage .sl{display:flex;align-items:center;justify-content:center;animation:in .5s ease}
+.vbar{position:absolute;top:0;left:0;right:0;padding:22px 24px 0;display:grid;grid-template-columns:minmax(110px,10.5vw) minmax(0,1fr) auto auto;grid-template-areas:"close info all pages";column-gap:24px;align-items:start;z-index:5;font-size:14px;line-height:1.35}
+.vbar #close{grid-area:close;display:inline-flex;align-items:center;gap:.6em;justify-self:start}
+.vbar #close svg{width:11px;height:11px;flex:none}
+.vinfo{grid-area:info}
+.vinfo .d{display:block;font-variant-numeric:tabular-nums}
+.vinfo .t{display:block;font-weight:600}
+.vbar #viewall{grid-area:all;margin-right:clamp(24px,8vw,140px)}
+.vpages{grid-area:pages;display:flex;gap:clamp(28px,6vw,110px);font-variant-numeric:tabular-nums}
+.vpages:empty{display:none}
+.stage{position:absolute;left:24px;right:24px;top:96px;bottom:18px;display:flex;align-items:flex-start;justify-content:flex-start}
+.stage .sl{display:flex;align-items:center;justify-content:flex-start;animation:in .5s ease}
 .stage img{display:block;flex:none;user-select:none;-webkit-user-drag:none}
-.hit{position:absolute;top:var(--head);bottom:0;width:50%;z-index:2}
+.stage .side{flex:none;writing-mode:vertical-rl;transform:rotate(180deg);font-size:12px;letter-spacing:.04em;margin-left:22px;white-space:nowrap}
+.hit{position:absolute;top:0;bottom:0;width:50%;z-index:2}
 .hit.prev{left:0;cursor:w-resize}.hit.next{right:0;cursor:e-resize}
-.pn{position:absolute;top:50%;transform:translateY(-50%);z-index:3;font-family:var(--display);font-size:11px;font-weight:600;line-height:1;pointer-events:none}
-.pn.prev{left:30px}.pn.next{right:30px}
-.vcap{position:absolute;left:15px;bottom:18px;z-index:3;font-size:14px}
-.vcap:empty{display:none}
 /* VIEW ALL — DoBeDo처럼: 같은 높이, 1~3장씩 붙은 묶음이 줄마다 흩어져 놓임 */
-.thumbs{--th:clamp(100px,10.4vw,180px);position:absolute;inset:var(--head) 0 0;z-index:4;background:var(--bg);overflow-y:auto;padding:26px 5vw 90px;display:none;
+.thumbs{--th:clamp(100px,10.4vw,180px);position:absolute;inset:var(--vbh,80px) 0 0;z-index:4;background:var(--bg);overflow-y:auto;padding:26px 5vw 90px;display:none;
   flex-wrap:wrap;justify-content:space-around;align-items:center;align-content:flex-start;column-gap:4.5vw;row-gap:calc(var(--th)*.42)}
 .thumbs.on{display:flex;animation:in .3s ease}
 .thumbs .tg{display:flex;gap:max(8px,.75vw);align-items:center}
@@ -79,9 +86,10 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;text-transf
 @media (hover:hover){.thumbs:has(button:hover) button:not(:hover){opacity:.45}}   /* 사진 위에 있을 때만 나머지가 흐려짐 */
 
 /* ── 인포 (Dick Jewell 페이지 참고) ── */
-.hero{min-height:calc(100svh - var(--head));display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);align-items:center;column-gap:4vw;padding:60px clamp(20px,4vw,48px) 90px clamp(20px,10vw,140px);position:relative}
-.hero h1{margin:0;font-family:var(--display);font-weight:700;font-size:clamp(40px,4.8vw,66px);line-height:1;letter-spacing:-.005em;text-transform:uppercase}
-.hero .vp{display:inline-block;margin-top:16px;font-size:15px;line-height:1.2;transition:opacity .3s ease}
+.hero{min-height:calc(100svh - var(--head));display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);align-items:center;column-gap:clamp(36px,5vw,96px);padding:60px clamp(20px,4vw,48px) 90px clamp(20px,10vw,140px);position:relative}
+.hero .who{justify-self:end}
+.hero h1{margin:0;font-family:var(--display);font-weight:700;font-size:clamp(30px,2.9vw,42px);line-height:1;letter-spacing:-.005em;text-transform:uppercase}
+.hero .vp{display:inline-block;margin-top:10px;font-size:13px;line-height:1.2;transition:opacity .3s ease}
 .hero .vp:hover{opacity:.4}
 .hero h1 a{transition:opacity .3s ease}.hero h1 a:hover{opacity:.4}
 .hero figure a{display:block;transition:opacity .3s ease}
@@ -93,12 +101,12 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;text-transf
 .bio{max-width:560px;margin:0 auto;padding:110px var(--g) 0;font-size:18px;line-height:1.55}
 .bio p{margin:0 0 1.5em}
 .bio p.ko{font-size:16px;line-height:1.85;text-align:justify;text-justify:inter-character}
-.cv{max-width:560px;margin:0 auto;padding:56px var(--g) 0;font-size:13px;line-height:1.6}
+.cv{max-width:560px;margin:0 auto;padding:64px var(--g) 160px;font-size:13px;line-height:1.6}
 .cv section+section{margin-top:32px}
 .cv h2{margin:0 0 12px;font-size:12px;letter-spacing:.06em}
 .cv .row{display:grid;grid-template-columns:130px 1fr;column-gap:16px}
 .cv .y{color:var(--mute);font-variant-numeric:tabular-nums;white-space:nowrap}
-.contact{max-width:560px;margin:0 auto;padding:40px var(--g) 160px;display:flex;flex-wrap:wrap;gap:6px 28px;font-size:14px}
+.contact{max-width:560px;margin:0 auto;padding:8px var(--g) 0;display:flex;flex-wrap:wrap;gap:6px 28px;font-size:14px}
 .contact .r{margin-left:auto}
 .foot{padding:0 15px 24px;color:var(--mute);font-size:11px;text-transform:uppercase;letter-spacing:.06em}
 
@@ -111,9 +119,15 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;text-transf
   .nav{font-size:12px;padding:0 12px}
   .nav{letter-spacing:.01em}.nav .brand{font-size:12px;letter-spacing:0}.nav .brand span{letter-spacing:.08em;margin-left:.35em}
   .feed{grid-template-columns:repeat(2,minmax(0,1fr));column-gap:16px;row-gap:56px;padding-top:24px}
-  .vbar{font-size:12px;padding:0 12px}
-  .stage{left:36px;right:36px;top:70px;bottom:70px}
-  .pn.prev{left:12px}.pn.next{right:12px}
+  .vbar{padding:16px 14px 0;font-size:12px;grid-template-columns:auto 1fr auto;grid-template-areas:"close all pages" "info info info";column-gap:16px;row-gap:12px}
+  .vbar #viewall{justify-self:end;margin-right:0}
+  .vpages{gap:22px}
+  .stage{left:14px;right:14px;top:96px;bottom:24px}
+  .stage{align-items:center}
+  .stage .sl{flex-wrap:wrap}
+  .stage .side{writing-mode:horizontal-tb;transform:none;flex-basis:100%;margin:12px 0 0;font-size:10px}
+  .card .cap{margin-top:10px}.card .cap .d,.card .cap .t{font-size:11px}.card .cap .t{margin-top:3px}
+  .hero .who{justify-self:start}
   .thumbs{--th:88px;padding:20px 12px 60px;column-gap:18px}.thumbs .tg{gap:6px}
   .hero{grid-template-columns:1fr;row-gap:36px;align-content:center;padding:48px 20px 80px}
   .hero figure{justify-self:stretch}
@@ -137,7 +151,7 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;text-transf
 
   <section class="page" id="p-info">
     <div class="hero">
-      <div>
+      <div class="who">
         <h1><a href="#portfolio">Na Yun Ju</a></h1>
         <a class="vp up" href="#portfolio">View Portfolio</a>
       </div>
@@ -145,26 +159,25 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;text-transf
       <button class="down" id="down" aria-label="소개글로 내려가기"><svg viewBox="0 0 30 16" fill="none" stroke="#000" stroke-width="1.4"><path d="M1 1l14 14L29 1"/></svg></button>
     </div>
     <div class="bio" id="bio"></div>
-    <div class="cv" id="cv"></div>
     <div class="contact">
       <a href="https://www.instagram.com/aao.oaq/" target="_blank" rel="noopener">@aao.oaq</a>
       <a href="mailto:nayunju0192@gmail.com">nayunju0192@gmail.com</a>
       <a class="r" href="tel:+821083170461">+82 10 8317 0461</a>
     </div>
+    <div class="cv" id="cv"></div>
   </section>
 </main>
 
 <footer class="foot">© Na Yun Ju</footer>
 
 <div class="viewer" id="viewer" role="dialog" aria-modal="true" aria-label="Work viewer">
-  <div class="vbar up">
-    <button id="close" title="닫기">Na Yun Ju</button>
-    <button id="viewall">View All</button>
+  <div class="vbar">
+    <button id="close" class="up" title="닫기"><svg viewBox="0 0 11 11" fill="none" stroke="currentColor" stroke-width="1.3"><path d="M1 1l9 9M10 1l-9 9"/></svg>Close</button>
+    <div class="vinfo" id="vinfo"></div>
+    <button id="viewall" class="up">View All</button>
+    <div class="vpages up" id="vpages"></div>
   </div>
   <div class="stage" id="stage"></div>
-  <span class="pn prev" id="pprev"></span>
-  <span class="pn next" id="pnext"></span>
-  <div class="vcap" id="vcap"></div>
   <div class="hit prev" id="hprev" aria-hidden="true"></div>
   <div class="hit next" id="hnext" aria-hidden="true"></div>
   <div class="thumbs" id="thumbs"></div>
@@ -176,44 +189,53 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;text-transf
    위에서부터 순서대로 메인에 나옵니다 (레이아웃 기준 PDF 순서).
    cover  : 메인에 나오는 대표 사진 (작업 폴더의 '대표' 사진)
    slides : 상세 페이지에서 한 화면에 함께 보이는 사진 묶음, 순서대로
-            'single' = 단독 / 'gap' = 중간에 떨어지게 같이 / 'join' = 붙여서 같이 / 'join-small' = 붙여서, 다른 것보다 작게
+            'single' = 단독 / 'gap' = 떨어지게 같이 / 'tight' = 좁게 떨어지게 / 'hair' = 아주 살짝 떨어지게
+            'join' = 붙여서 같이 / 'join-small' = 붙여서, 다른 것보다 작게 / 끝에 {side:1} = 사진 오른쪽 끝에 작업명 세로로
             사진 하나 = [경로, 가로px, 세로px]
-   title  : 지금은 화면에 안 나와요 (아래 SHOW_INFO 참고).
+   date, title : 메인 사진 아래와 상세 페이지 위(Close 옆)에 나와요. title이 ''이면 날짜만.
  */
 const WORKS = [
-  {id:'mirror', title:'Mirror Mirror on the Wall', cover:['images/mirror/01.jpg',2400,1920],
-   slides:[['single',[['images/mirror/01.jpg',2400,1920]]],['single',[['images/mirror/02.jpg',2400,1920]]],['single',[['images/mirror/03.jpg',2400,1920]]],['single',[['images/mirror/04.jpg',2400,1920]]],['single',[['images/mirror/05.jpg',2400,1920]]],['join',[['images/mirror/06.jpg',2400,1920],['images/mirror/07.jpg',2400,1920]]],['join',[['images/mirror/08.jpg',2400,1920],['images/mirror/09.jpg',1920,2400]]],['single',[['images/mirror/10.jpg',1920,2400]]],['single',[['images/mirror/11.jpg',2400,1920]]],['gap',[['images/mirror/12.jpg',1920,2400],['images/mirror/13.jpg',1920,2400]]],['join',[['images/mirror/14.jpg',2400,1920],['images/mirror/15.jpg',1920,2400]]]]},
-  {id:'paper-human', title:'The Paper Human', cover:['images/paper-human/01.jpg',2400,1799],
-   slides:[['single',[['images/paper-human/01.jpg',2400,1799]]],['single',[['images/paper-human/02.jpg',2400,1567]]],['single',[['images/paper-human/03.jpg',2400,1920]]],['single',[['images/paper-human/04.jpg',2400,1501]]],['single',[['images/paper-human/05.jpg',2400,1521]]],['single',[['images/paper-human/06.jpg',2400,1432]]],['single',[['images/paper-human/07.jpg',2400,1519]]]]},
-  {id:'alice', title:'Alice in Wonderland', cover:['images/alice/01.jpg',1920,2400],
-   slides:[['join',[['images/alice/01.jpg',1920,2400],['images/alice/02.jpg',1821,2400]]],['join',[['images/alice/03.jpg',1920,2400],['images/alice/04.jpg',1920,2400]]],['join-small',[['images/alice/05.jpg',1920,2400],['images/alice/06.jpg',1920,2400]]],['join',[['images/alice/07.jpg',1920,2400],['images/alice/08.jpg',1920,2400]]],['single',[['images/alice/09.jpg',1920,2400]]]]},
-  {id:'dear-shadow', title:'Dear Shadow', cover:['images/dear-shadow/01.jpg',1805,2400],
+  {id:'mirror', date:'2026.11.23', title:'Mirror Mirror on the Wall', cover:['images/mirror/01.jpg',2400,1920],
+   slides:[['single',[['images/mirror/01.jpg',2400,1920]]],['single',[['images/mirror/02.jpg',2400,1920]]],['single',[['images/mirror/03.jpg',2400,1920]]],['single',[['images/mirror/04.jpg',2400,1920]]],['single',[['images/mirror/05.jpg',2400,1920]]],['join',[['images/mirror/07.jpg',2400,1920],['images/mirror/06.jpg',2400,1920]]],['single',[['images/mirror/08.jpg',2400,1920]]],['single',[['images/mirror/09.jpg',1920,2400]]],['single',[['images/mirror/10.jpg',1920,2400]]],['single',[['images/mirror/11.jpg',2400,1920]]],['gap',[['images/mirror/12.jpg',1920,2400],['images/mirror/13.jpg',1920,2400]],{side:1}],['single',[['images/mirror/14.jpg',2400,1920]]],['single',[['images/mirror/15.jpg',1920,2400]]]]},
+  {id:'alice', date:'2026.09.22', title:'Alice in Wonderland', cover:['images/alice/01.jpg',1920,2400],
+   slides:[['hair',[['images/alice/01.jpg',1920,2400],['images/alice/02.jpg',1821,2400]]],['join',[['images/alice/03.jpg',1920,2400],['images/alice/04.jpg',1920,2400]]],['join-small',[['images/alice/05.jpg',1920,2400],['images/alice/06.jpg',1920,2400]]],['join',[['images/alice/07.jpg',1920,2400],['images/alice/08.jpg',1920,2400]]],['single',[['images/alice/09.jpg',1920,2400]]]]},
+  {id:'paper-human', date:'2026.10.27', title:'The Paper Human', cover:['images/paper-human/01.jpg',2400,1799],
+   slides:[['single',[['images/paper-human/01.jpg',2400,1799]]],['single',[['images/paper-human/02.jpg',2400,1567]]],['single',[['images/paper-human/03.jpg',2400,1920]]],['single',[['images/paper-human/04.jpg',2400,1501]]],['single',[['images/paper-human/05.jpg',2400,1521]]],['single',[['images/paper-human/06.jpg',2400,1432]]],['single',[['images/paper-human/07.jpg',2400,1519]]],['single',[['images/paper-human/08.jpg',2400,1500]]]]},
+  {id:'zoo', date:'2026.05.25', title:'Zoo', cover:['images/zoo/01.jpg',2400,1920],
+   slides:[['single',[['images/zoo/01.jpg',2400,1920]]],['tight',[['images/zoo/02.jpg',2400,1920],['images/zoo/03.jpg',2400,1800]]],['single',[['images/zoo/04.jpg',2400,1920]]],['join',[['images/zoo/05.jpg',1920,2400],['images/zoo/06.jpg',1800,2400]]],['tight',[['images/zoo/07.jpg',1920,2400],['images/zoo/08.jpg',1920,2400]]],['single',[['images/zoo/09.jpg',2400,1920]]],['tight',[['images/zoo/10.jpg',1920,2400],['images/zoo/11.jpg',1920,2400]]],['tight',[['images/zoo/12.jpg',1920,2400],['images/zoo/13.jpg',1920,2400]]]]},
+  {id:'trajectory', date:'2026.06.14', title:'The Trajectory of Time', cover:['images/trajectory/01.jpg',1920,2400],
+   slides:[['gap',[['images/trajectory/01.jpg',1920,2400],['images/trajectory/02.jpg',1920,2400]]],['single',[['images/trajectory/03.jpg',1920,2400]]],['gap',[['images/trajectory/04.jpg',1920,2400],['images/trajectory/05.jpg',1920,2400]]],['gap',[['images/trajectory/06.jpg',1920,2400],['images/trajectory/07.jpg',1920,2400]]],['tight',[['images/trajectory/08.jpg',2400,1920],['images/trajectory/09.jpg',2400,1920],['images/trajectory/10.jpg',2400,1920]]]]},
+  {id:'dear-shadow', date:'2026.07.30', title:'Dear Shadow', cover:['images/dear-shadow/01.jpg',1805,2400],
    slides:[['single',[['images/dear-shadow/01.jpg',1805,2400]]],['join',[['images/dear-shadow/02.jpg',1824,2400],['images/dear-shadow/03.jpg',1840,2400]]]]},
-  {id:'trajectory', title:'The Trajectory of Time', cover:['images/trajectory/01.jpg',1920,2400],
-   slides:[['gap',[['images/trajectory/01.jpg',1920,2400],['images/trajectory/02.jpg',1920,2400]]],['single',[['images/trajectory/03.jpg',1920,2400]]],['gap',[['images/trajectory/04.jpg',1920,2400],['images/trajectory/05.jpg',1920,2400]]],['gap',[['images/trajectory/06.jpg',1920,2400],['images/trajectory/07.jpg',1920,2400]]],['gap',[['images/trajectory/08.jpg',2400,1920],['images/trajectory/09.jpg',2400,1920],['images/trajectory/10.jpg',2400,1920]]]]},
-  {id:'zoo', title:'Zoo', cover:['images/zoo/01.jpg',2400,1920],
-   slides:[['single',[['images/zoo/01.jpg',2400,1920]]],['gap',[['images/zoo/02.jpg',2400,1920],['images/zoo/03.jpg',2400,1800]]],['single',[['images/zoo/04.jpg',2400,1920]]],['gap',[['images/zoo/05.jpg',1920,2400],['images/zoo/06.jpg',1800,2400]]],['gap',[['images/zoo/07.jpg',1920,2400],['images/zoo/08.jpg',1920,2400]]],['single',[['images/zoo/09.jpg',2400,1920]]],['gap',[['images/zoo/10.jpg',1920,2400],['images/zoo/11.jpg',1920,2400]]],['gap',[['images/zoo/12.jpg',1920,2400],['images/zoo/13.jpg',1920,2400]]]]},
-  {id:'beauty-papers', title:'Beauty Papers', cover:['images/beauty-papers/01.jpg',2400,1921],
-   slides:[['gap',[['images/beauty-papers/01.jpg',2400,1921],['images/beauty-papers/02.jpg',1920,2400]]],['gap',[['images/beauty-papers/03.jpg',1920,2400],['images/beauty-papers/04.jpg',1920,2400]]],['gap',[['images/beauty-papers/05.jpg',1920,2400],['images/beauty-papers/06.jpg',1331,1664]]],['gap',[['images/beauty-papers/07.jpg',1920,2400],['images/beauty-papers/08.jpg',2400,1920]]],['gap',[['images/beauty-papers/09.jpg',994,1242],['images/beauty-papers/10.jpg',1920,2400]]]]},
-  {id:'square-flower', title:'Square Flower', cover:['images/square-flower/01.jpg',2400,1920],
-   slides:[['single',[['images/square-flower/01.jpg',2400,1920]]],['single',[['images/square-flower/02.jpg',2400,1920]]],['single',[['images/square-flower/03.jpg',2400,1920]]],['single',[['images/square-flower/04.jpg',2400,1920]]],['gap',[['images/square-flower/05.jpg',2400,2400],['images/square-flower/06.jpg',2400,1920]]],['single',[['images/square-flower/07.jpg',2400,1920]]],['single',[['images/square-flower/08.jpg',2400,1920]]],['single',[['images/square-flower/09.jpg',2400,1920]]],['gap',[['images/square-flower/10.jpg',2400,2400],['images/square-flower/11.jpg',2400,1920]]]]},
-  {id:'empty-love', title:'Empty Love', cover:['images/empty-love/01.jpg',2186,1224],
+  {id:'beauty-papers', date:'2026.02.25', title:'Beauty Papers', cover:['images/beauty-papers/01.jpg',2400,1921],
+   slides:[['single',[['images/beauty-papers/01.jpg',2400,1921]]],['join',[['images/beauty-papers/02.jpg',1920,2400],['images/beauty-papers/11.jpg',1920,2400]]],['tight',[['images/beauty-papers/03.jpg',1920,2400],['images/beauty-papers/04.jpg',1920,2400]]],['tight',[['images/beauty-papers/05.jpg',1920,2400],['images/beauty-papers/06.jpg',1331,1664]]],['tight',[['images/beauty-papers/07.jpg',1920,2400],['images/beauty-papers/08.jpg',2400,1920]]],['tight',[['images/beauty-papers/09.jpg',994,1242],['images/beauty-papers/10.jpg',1920,2400]]]]},
+  {id:'square-flower', date:'2025.11.29', title:'Square Flower', cover:['images/square-flower/06.jpg',2272,2400],
+   slides:[['single',[['images/square-flower/09.jpg',2400,1920]]],['single',[['images/square-flower/01.jpg',2218,1102]]],['gap',[['images/square-flower/05.jpg',2400,2400],['images/square-flower/06.jpg',2272,2400]]],['single',[['images/square-flower/03.jpg',2080,1102]]],['single',[['images/square-flower/04.jpg',2400,1920]]],['single',[['images/square-flower/02.jpg',2400,1920]]],['single',[['images/square-flower/07.jpg',2002,1102]]],['single',[['images/square-flower/08.jpg',2400,1920]]],['gap',[['images/square-flower/10.jpg',2400,2400],['images/square-flower/11.jpg',2301,2400]]]]},
+  {id:'empty-love', date:'2025.10.09', title:'Empty Love', cover:['images/empty-love/01.jpg',2186,1224],
    slides:[['single',[['images/empty-love/01.jpg',2186,1224]]],['single',[['images/empty-love/02.jpg',2400,1600]]],['single',[['images/empty-love/03.jpg',2400,1600]]],['single',[['images/empty-love/04.jpg',2400,1920]]],['single',[['images/empty-love/05.jpg',2400,1920]]],['single',[['images/empty-love/06.jpg',2400,1920]]],['single',[['images/empty-love/07.jpg',2400,1920]]]]},
-  {id:'untitled', title:'', cover:['images/untitled/01.jpg',2162,1214],
-   slides:[['single',[['images/untitled/01.jpg',2162,1214]]],['single',[['images/untitled/02.jpg',1232,822]]],['single',[['images/untitled/03.jpg',1246,834]]],['single',[['images/untitled/04.jpg',1998,1332]]],['single',[['images/untitled/05.jpg',1872,900]]]]},
-  {id:'baek-ayeon', title:'BAEK A YEON - 들어봐 (Digital Single Album)', cover:['images/baek-ayeon/01.jpg',1920,2400],
-   slides:[['join',[['images/baek-ayeon/01.jpg',1920,2400],['images/baek-ayeon/02.jpg',1920,2400]]],['single',[['images/baek-ayeon/03.jpg',2400,1920]]],['join',[['images/baek-ayeon/04.jpg',1920,2400],['images/baek-ayeon/05.jpg',1920,2400]]],['single',[['images/baek-ayeon/06.jpg',2400,1920]]],['join',[['images/baek-ayeon/07.jpg',1920,2400],['images/baek-ayeon/08.jpg',1920,2400]]],['single',[['images/baek-ayeon/09.jpg',1892,2400]]]]},
-  {id:'double-lovers', title:'DOUBLE LOVERS X ALPHA DRIVE ONE', cover:['images/double-lovers/01.jpg',1920,2400],
-   slides:[['single',[['images/double-lovers/01.jpg',1920,2400]]],['single',[['images/double-lovers/02.jpg',1920,2400]]],['single',[['images/double-lovers/03.jpg',2400,1920]]],['single',[['images/double-lovers/04.jpg',2400,1920]]],['single',[['images/double-lovers/05.jpg',1920,2400]]],['single',[['images/double-lovers/06.jpg',2400,1920]]],['single',[['images/double-lovers/07.jpg',1920,2400]]]]},
-  {id:'hiss', title:'Hiss - ALL BLUE (Full Album)', cover:['images/hiss/cover.jpg',590,782],
+  {id:'hiss', date:'2025.09.23', title:'Hiss - ALL BLUE (Full Album)', cover:['images/hiss/cover.jpg',590,782],
    slides:[['join',[['images/hiss/01.jpg',1920,2400],['images/hiss/02.jpg',1800,2400]]],['join',[['images/hiss/03.jpg',709,886],['images/hiss/04.jpg',1800,2400]]]]},
+  {id:'baek-ayeon', date:'2026.08.11', title:'BAEK A YEON - 들어봐 (Digital Single Album)', cover:['images/baek-ayeon/01.jpg',1920,2400],
+   slides:[['join',[['images/baek-ayeon/01.jpg',1920,2400],['images/baek-ayeon/02.jpg',1920,2400]]],['single',[['images/baek-ayeon/03.jpg',2400,1920]]],['join',[['images/baek-ayeon/04.jpg',1920,2400],['images/baek-ayeon/05.jpg',1920,2400]]],['single',[['images/baek-ayeon/06.jpg',2400,1920]]],['join',[['images/baek-ayeon/07.jpg',1920,2400],['images/baek-ayeon/08.jpg',1920,2400]]],['single',[['images/baek-ayeon/09.jpg',1892,2400]]]]},
+  {id:'double-lovers', date:'2026.10.07', title:'DOUBLE LOVERS X ALPHA DRIVE ONE', cover:['images/double-lovers/01.jpg',1920,2400],
+   slides:[['single',[['images/double-lovers/01.jpg',1920,2400]]],['single',[['images/double-lovers/02.jpg',1920,2400]]],['single',[['images/double-lovers/03.jpg',2400,1920]]],['single',[['images/double-lovers/04.jpg',2400,1920]]],['single',[['images/double-lovers/05.jpg',1920,2400]]],['single',[['images/double-lovers/06.jpg',2400,1920]]],['single',[['images/double-lovers/07.jpg',1920,2400]]]]},
+  {id:'untitled', date:'2026.06.29', title:'', cover:['images/untitled/01.jpg',2162,1214],
+   slides:[['single',[['images/untitled/01.jpg',2162,1214]]],['single',[['images/untitled/02.jpg',1232,822]]],['single',[['images/untitled/03.jpg',1246,834]]],['single',[['images/untitled/04.jpg',1998,1332]]],['single',[['images/untitled/05.jpg',1872,900]]]]},
 ];
 
-/* View Portfolio — 선별 사진 18장 (레이아웃 기준 PDF 마지막 장 '대표사진' 순서, 마지막 두 쌍은 붙여서) */
+/* View Portfolio — 맨 앞 15-16, 그 다음 '추가' 폴더 번호 순서(1~5, 9, 10), 비는 6~8번과 그 뒤는 기존 사진 순서대로. 이름에 '-' 있는 사진은 붙여서 */
 const PORTFOLIO_SLIDES = [
+  ['join',[['images/portfolio/15.jpg',1920,2400],['images/portfolio/16.jpg',1920,2400]]],
+  ['single',[['images/portfolio/add-01.jpg',2400,1920]]],
+  ['single',[['images/portfolio/add-02.jpg',1920,2400]]],
+  ['join',[['images/portfolio/add-03.jpg',1920,2400],['images/portfolio/add-04.jpg',1920,2400]]],
+  ['single',[['images/portfolio/add-05.jpg',1920,2400]]],
+  ['join',[['images/portfolio/add-06.jpg',1922,2400],['images/portfolio/add-07.jpg',1800,2400]]],
   ['single',[['images/portfolio/01.jpg',2400,1567]]],
   ['single',[['images/portfolio/02.jpg',2400,1920]]],
   ['single',[['images/portfolio/03.jpg',2400,1519]]],
+  ['join',[['images/portfolio/add-08.jpg',1920,2400],['images/portfolio/add-09.jpg',1920,2400]]],
+  ['single',[['images/portfolio/add-10.jpg',1920,2400]]],
   ['single',[['images/portfolio/04.jpg',2400,1521]]],
   ['single',[['images/portfolio/05.jpg',1920,2400]]],
   ['single',[['images/portfolio/06.jpg',1920,2400]]],
@@ -225,21 +247,18 @@ const PORTFOLIO_SLIDES = [
   ['single',[['images/portfolio/12.jpg',1920,2400]]],
   ['single',[['images/portfolio/13.jpg',1920,2400]]],
   ['single',[['images/portfolio/14.jpg',1920,2400]]],
-  ['join',[['images/portfolio/15.jpg',1920,2400],['images/portfolio/16.jpg',1920,2400]]],
   ['join',[['images/portfolio/17.jpg',1920,2400],['images/portfolio/18.jpg',1920,2400]]]
 ];
 
-/* 작업물 정보(분류·작업명·장수) 표시 — 지금은 숨김. 다시 보이게 하려면 true 로 */
-const SHOW_INFO = false;
 
 /* 인포 페이지 대표 사진 */
-const HERO = ['images/info/hero.jpg',2400,1500];
+const HERO = ['images/info/hero.jpg',2400,1920];
 
 /* 작가 소개글 — 한글, 양끝정렬. 배열 한 칸 = 한 문단, 문단 안 줄바꿈은 \n */
 const BIO = [
   '글 쓰는 작가를 꿈꿨을 때부터 나의 주제는 늘 동화였다. 종이처럼 찢어지는 하늘, 거인과 초인들, 다른 시공간 속에 존재하는 또 다른 나. 현실 너머의 존재들을 동경하고 좇아 시각 작업으로 표현한다.',
   '작업의 시안은 일상 중에 떠오른다. 집에 있던 오래된 인형이 눈에 띄면 그 인형은 다음 사진의 소품이 된다. 그래서 사진 속 소품 대부분은 집에서 가져온 것들이다. 여행을 하다 주변 풍경과 이질적인 공간을 발견할 때는 모델이 없더라도 사진으로 남겨 추후 작업의 배경으로 쓰곤 한다. 이 외에는 어릴 때 즐겨 보던 동화책이나 판타지 영화를 보며 영감을 얻기도 한다.',
-  '책과 영화의 주인공들은 각각의 결말이 있지만 내 사진 속 인물들은 결말이 없다. 그들은 프레임 안의 장면에서 영원히 살아가고 있다. 그래서 나는 박제된 연출보다 시시각각 달라지는 햇빛과 현장의 흐름에 따라 사진을 유연하게 풀어나가는 것을 좋아한다.\n정형화되지 않은 패션 또한 나의 시선과 작업을 잇는 강력한 매개체가 되어 준다. 나는 완벽하지 않은 것들이 만들어내는 무질서의 아름다움을 추구한다.',
+  '책과 영화의 주인공들은 각각의 결말이 있지만 내 사진 속 인물들은 결말이 없다. 그들은 프레임 안의 장면에서 영원히 살아가고 있다. 그래서 나는 박제된 연출보다 시시각각 달라지는 햇빛과 현장의 흐름에 따라 사진을 유연하게 풀어나가는 것을 좋아한다. 정형화되지 않은 패션 또한 나의 시선과 작업을 잇는 강력한 매개체가 되어 준다. 나는 완벽하지 않은 것들이 만들어내는 무질서의 아름다움을 추구한다.',
 ];
 
 /* 약력 — 소개글 아래. [연도, 내용] */
@@ -258,7 +277,7 @@ const CV = [
 
 /* ── 이하 동작 코드 ── */
 const norm=x=>Array.isArray(x)?{src:x[0],w:x[1],h:x[2]}:x;
-const prep=sl=>sl.map(([mode,ims])=>({mode,ims:ims.map(norm)}));
+const prep=sl=>sl.map(([mode,ims,opt])=>({mode,ims:ims.map(norm),side:!!(opt&&opt.side)}));
 WORKS.forEach(w=>{ w.slides=prep(w.slides||[]); w.cover=norm(w.cover||w.slides[0].ims[0]); });
 const PORTFOLIO={id:'portfolio',title:'',slides:prep(PORTFOLIO_SLIDES)};
 
@@ -275,7 +294,7 @@ function renderFeed(){
   let p=0,l=0;
   $('feed').innerHTML=WORKS.filter(w=>w.slides.length).map(w=>{
     const c=w.cover, wd=c.w/c.h>=1?LW[l++%LW.length]:PW[p++%PW.length];
-    const cap=SHOW_INFO?`<div class="cap"><span class="${ko(label(w)).trim()}">${esc(label(w))}</span><span>${count(w)}</span></div>`:'';
+    const cap=`<div class="cap">${w.date?`<span class="d">${esc(w.date)}</span>`:''}${w.title?`<span class="t up${ko(w.title)}">${esc(w.title)}</span>`:''}</div>`;
     return `<article class="post card" data-id="${esc(w.id)}" tabindex="0"><figure style="width:${wd}%"><img src="${esc(c.src)}" width="${c.w}" height="${c.h}" alt="" loading="lazy"></figure>${cap}</article>`;
   }).join('');
   fade($('feed'));
@@ -288,25 +307,29 @@ $('bio').innerHTML=BIO.map(t=>`<p class="${ko(t).trim()}">${esc(t).replace(/\n/g
 $('cv').innerHTML=CV.map(([h,rows])=>`<section><h2 class="up">${esc(h)}</h2>${rows.map(([y,t])=>`<div class="row"><span class="y">${esc(y)}</span><span class="${ko(t).trim()}">${esc(t)}</span></div>`).join('')}</section>`).join('');
 $('down').onclick=()=>$('bio').scrollIntoView({behavior:'smooth'});
 
-/* 상세 보기 — 한 화면에 1~3장 (단독 / 떨어지게 / 붙여서) */
+/* 상세 보기 — 한 화면에 1~3장, 왼쪽 위 기준 */
 const GAP=()=>Math.round(Math.min(64,Math.max(20,innerWidth*.032)));   /* '떨어지게' 간격 */
+const GAPS={gap:1,tight:.4,hair:.22};
 function layout(){
   const box=$('stage'), sl=box.firstElementChild; if(!cur||!sl) return;
-  const s=cur.slides[idx], W=box.clientWidth, H=box.clientHeight;
-  const g=s.mode==='gap'?GAP():0, ar=s.ims.reduce((a,im)=>a+im.w/im.h,0);
+  const vb=document.querySelector('.vbar').offsetHeight, mob=innerWidth<=760;
+  box.style.top=(vb+(mob?18:26))+'px';
+  $('viewer').style.setProperty('--vbh',(vb+14)+'px');
+  const s=cur.slides[idx], side=sl.querySelector('.side'), sw=side&&!mob?side.offsetWidth+parseFloat(getComputedStyle(side).marginLeft):0;
+  const W=box.clientWidth-sw, H=box.clientHeight-(side&&mob?side.offsetHeight+12:0);
+  const g=GAPS[s.mode]?Math.round(GAP()*GAPS[s.mode]):0, ar=s.ims.reduce((a,im)=>a+im.w/im.h,0);
   let h=Math.min(H,(W-g*(s.ims.length-1))/ar);
   if(s.mode==='join-small') h*=.72;   /* 다른 것들보다 작게 */
   sl.style.gap=g+'px';
-  [...sl.children].forEach((im,j)=>{ const x=s.ims[j]; im.style.height=Math.floor(h)+'px'; im.style.width=Math.floor(h*x.w/x.h)+'px'; });
+  sl.querySelectorAll('img').forEach((im,j)=>{ const x=s.ims[j]; im.style.height=Math.floor(h)+'px'; im.style.width=Math.floor(h*x.w/x.h)+'px'; });
 }
 let cur=null,idx=0;
 function show(i){
   const n=cur.slides.length; idx=((i%n)+n)%n;
-  $('stage').innerHTML=`<div class="sl">${cur.slides[idx].ims.map(im=>`<img src="${esc(im.src)}" alt="">`).join('')}</div>`;
+  const s=cur.slides[idx];
+  $('stage').innerHTML=`<div class="sl">${s.ims.map(im=>`<img src="${esc(im.src)}" alt="">`).join('')}${s.side&&cur.title?`<span class="side up">${esc(cur.title)}</span>`:''}</div>`;
+  $('vpages').innerHTML=n<2?'':`<span>${idx+1}</span><span>${n}</span>`;
   layout();
-  const one=n<2;
-  $('pprev').textContent=one?'':((idx-1+n)%n)+1;
-  $('pnext').textContent=one?'':((idx+1)%n)+1;
   [idx+1,idx-1].forEach(j=>cur.slides[(j+n)%n].ims.forEach(im=>{const p=new Image(); p.src=im.src;}));
 }
 addEventListener('resize',layout);
@@ -314,7 +337,7 @@ function thumbs(on){ $('thumbs').classList.toggle('on',on); $('viewall').textCon
 function openWork(id,start){
   const w=id==='portfolio'?PORTFOLIO:WORKS.find(x=>x.id===id); if(!w||!w.slides.length) return false;
   cur=w;
-  $('vcap').innerHTML=SHOW_INFO?`<span class="${ko(label(w)).trim()}">${esc(label(w))}</span>`:'';
+  $('vinfo').innerHTML=(w.date?`<span class="d">${esc(w.date)}</span>`:'')+(w.title?`<span class="t up${ko(w.title)}">${esc(w.title)}</span>`:'');
   /* VIEW ALL — 한 화면 묶음은 그대로 붙여 두고, 단독 사진은 1~3장씩 리듬대로 묶어 흩어 놓음 */
   const GROUP=[2,1,1,3,1,2,1,1,2,3,1,1];
   const tb=(k,im)=>`<button data-k="${k}" aria-label="${k+1}"><img src="${esc(im.src)}" alt="" loading="lazy"></button>`;
@@ -328,7 +351,7 @@ function openWork(id,start){
   $('thumbs').innerHTML=html;
   thumbs(false);
   $('viewer').classList.add('on'); document.body.style.overflow='hidden';
-  show(start||0); return true;
+  show(start||0); requestAnimationFrame(layout); return true;
 }
 function closeWork(){ $('viewer').classList.remove('on'); document.body.style.overflow=''; cur=null; }
 
@@ -360,6 +383,7 @@ document.addEventListener('keydown',e=>{
   } else if(e.key==='Enter'){ const p=e.target.closest('.post'); if(p) go(p.dataset.id); }
 });
 $('close').onclick=back;
+if(document.fonts) document.fonts.ready.then(layout);
 $('viewall').onclick=()=>thumbs(!$('thumbs').classList.contains('on'));
 $('hprev').onclick=()=>show(idx-1);
 $('hnext').onclick=()=>show(idx+1);
