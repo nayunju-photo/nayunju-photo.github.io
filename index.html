@@ -69,7 +69,7 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;text-transf
 .vbar #viewall{grid-area:all;margin-right:clamp(24px,8vw,140px)}
 .vpages{grid-area:pages;display:flex;gap:clamp(28px,6vw,110px);font-variant-numeric:tabular-nums}
 .vpages:empty{display:none}
-.stage{position:absolute;left:24px;right:24px;top:96px;bottom:18px;display:flex;align-items:flex-start;justify-content:flex-start}
+.stage{position:absolute;left:24px;right:24px;top:96px;bottom:max(18px,12vh);display:flex;align-items:flex-start;justify-content:flex-start}
 .stage .sl{display:flex;align-items:center;justify-content:flex-start;animation:in .5s ease}
 .stage img{display:block;flex:none;user-select:none;-webkit-user-drag:none}
 .stage .side{flex:none;writing-mode:vertical-rl;transform:rotate(180deg);font-size:12px;letter-spacing:.04em;margin-left:22px;white-space:nowrap}
@@ -81,6 +81,7 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;text-transf
 .thumbs.on{display:flex;animation:in .3s ease}
 .thumbs .tg{display:flex;gap:max(8px,.75vw);align-items:center}
 .thumbs .tg.j{gap:0}
+.thumbs .tc{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:max(8px,.75vw)}
 .thumbs button{display:block;transition:opacity .25s}
 .thumbs button img{display:block;height:var(--th);width:auto}
 @media (hover:hover){.thumbs:has(button:hover) button:not(:hover){opacity:.45}}   /* 사진 위에 있을 때만 나머지가 흐려짐 */
@@ -88,8 +89,8 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;text-transf
 /* ── 인포 (Dick Jewell 페이지 참고) ── */
 .hero{min-height:calc(100svh - var(--head));display:grid;grid-template-columns:43.4vw minmax(0,1fr);align-items:center;column-gap:0;padding:clamp(36px,4.5vw,80px) 2.35vw 90px 0;position:relative}
 .hero .who{justify-self:start;padding-left:11.3vw}
-.hero h1{margin:0;font-family:var(--display);font-weight:700;font-size:clamp(30px,3.3vw,64px);line-height:1;letter-spacing:-.005em;text-transform:uppercase}
-.hero .vp{display:inline-block;margin-top:8px;font-size:clamp(13px,1.3vw,22px);line-height:1.2;transition:opacity .3s ease}
+.hero h1{margin:0;font-family:var(--display);font-weight:700;font-size:clamp(28px,2.8vw,54px);line-height:1;letter-spacing:-.005em;text-transform:uppercase}
+.hero .vp{display:inline-block;margin-top:8px;font-size:clamp(12px,1.1vw,19px);line-height:1.2;transition:opacity .3s ease}
 .hero .vp:hover{opacity:.4}
 .hero h1 a{transition:opacity .3s ease}.hero h1 a:hover{opacity:.4}
 .hero figure a{display:block;transition:opacity .3s ease}
@@ -130,7 +131,7 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;text-transf
   .hero .who{justify-self:start;padding-left:0}
   .thumbs{--th:88px;padding:20px 12px 60px;column-gap:18px}.thumbs .tg{gap:6px}
   .hero{grid-template-columns:1fr;row-gap:36px;align-content:center;padding:48px 20px 80px}
-  .hero h1{font-size:30px}.hero .vp{font-size:13px;margin-top:10px}
+  .hero h1{font-size:26px}.hero .vp{font-size:12px;margin-top:8px}
   .hero figure{justify-self:stretch;width:auto}
   .hero figure img{max-height:62svh;margin:0 auto}
   .bio{padding-top:72px;font-size:16px}.bio p.ko{font-size:15px}
@@ -224,31 +225,16 @@ const WORKS = [
    slides:[['single',[['images/untitled/01.jpg',2162,1214]]],['single',[['images/untitled/02.jpg',1232,822]]],['single',[['images/untitled/03.jpg',1246,834]]],['single',[['images/untitled/04.jpg',1998,1332]]],['single',[['images/untitled/05.jpg',1872,900]]]]},
 ];
 
-/* View Portfolio — 맨 앞 15-16, 그 다음 '추가' 폴더 번호 순서(1~5, 9, 10), 비는 6~8번과 그 뒤는 기존 사진 순서대로. 이름에 '-' 있는 사진은 붙여서 */
+/* View Portfolio — 'selected photo' 폴더. 같은 작업물(g)끼리 이어서, View All에서도 한 덩어리로 모여 보임. '-' 쌍은 붙여서 */
 const PORTFOLIO_SLIDES = [
-  ['join',[['images/portfolio/15.jpg',1920,2400],['images/portfolio/16.jpg',1920,2400]]],
-  ['single',[['images/portfolio/add-01.jpg',2400,1920]]],
-  ['single',[['images/portfolio/add-02.jpg',1920,2400]]],
-  ['join',[['images/portfolio/add-03.jpg',1920,2400],['images/portfolio/add-04.jpg',1920,2400]]],
-  ['single',[['images/portfolio/add-05.jpg',1920,2400]]],
-  ['join',[['images/portfolio/add-06.jpg',1922,2400],['images/portfolio/add-07.jpg',1800,2400]]],
-  ['single',[['images/portfolio/01.jpg',2400,1567]]],
-  ['single',[['images/portfolio/02.jpg',2400,1920]]],
-  ['single',[['images/portfolio/03.jpg',2400,1519]]],
-  ['join',[['images/portfolio/add-08.jpg',1920,2400],['images/portfolio/add-09.jpg',1920,2400]]],
-  ['single',[['images/portfolio/add-10.jpg',1920,2400]]],
-  ['single',[['images/portfolio/04.jpg',2400,1521]]],
-  ['single',[['images/portfolio/05.jpg',1920,2400]]],
-  ['single',[['images/portfolio/06.jpg',1920,2400]]],
-  ['single',[['images/portfolio/07.jpg',2400,1920]]],
-  ['single',[['images/portfolio/08.jpg',2400,1920]]],
-  ['single',[['images/portfolio/09.jpg',2400,1920]]],
-  ['single',[['images/portfolio/10.jpg',2400,1920]]],
-  ['single',[['images/portfolio/11.jpg',1805,2400]]],
-  ['single',[['images/portfolio/12.jpg',1920,2400]]],
-  ['single',[['images/portfolio/13.jpg',1920,2400]]],
-  ['single',[['images/portfolio/14.jpg',1920,2400]]],
-  ['join',[['images/portfolio/17.jpg',1920,2400],['images/portfolio/18.jpg',1920,2400]]]
+  ['join',[['images/portfolio/s01a.jpg',1920,2400],['images/portfolio/s01b.jpg',1920,2400]],{g:'옷'}],
+  ['join',[['images/portfolio/s02a.jpg',1920,2400],['images/portfolio/s02b.jpg',1920,2400]],{g:'옷'}],
+  ['single',[['images/portfolio/s03.jpg',1920,2400]],{g:'옷'}],
+  ['single',[['images/portfolio/s04.jpg',2400,1920]],{g:'동물'}],
+  ['single',[['images/portfolio/s05.jpg',1920,2400]],{g:'동물'}],
+  ['join',[['images/portfolio/s06a.jpg',1922,2400],['images/portfolio/s06b.jpg',1800,2400]],{g:'꽃'}],
+  ['join',[['images/portfolio/s07a.jpg',1920,2400],['images/portfolio/s07b.jpg',1920,2400]],{g:'뷰티'}],
+  ['single',[['images/portfolio/s08.jpg',1920,2400]],{g:'뷰티'}]
 ];
 
 
@@ -278,7 +264,7 @@ const CV = [
 
 /* ── 이하 동작 코드 ── */
 const norm=x=>Array.isArray(x)?{src:x[0],w:x[1],h:x[2]}:x;
-const prep=sl=>sl.map(([mode,ims,opt])=>({mode,ims:ims.map(norm),side:!!(opt&&opt.side)}));
+const prep=sl=>sl.map(([mode,ims,opt])=>({mode,ims:ims.map(norm),side:!!(opt&&opt.side),g:opt&&opt.g}));
 WORKS.forEach(w=>{ w.slides=prep(w.slides||[]); w.cover=norm(w.cover||w.slides[0].ims[0]); });
 const PORTFOLIO={id:'portfolio',title:'',slides:prep(PORTFOLIO_SLIDES)};
 
@@ -309,7 +295,7 @@ $('cv').innerHTML=CV.map(([h,rows])=>`<section><h2 class="up">${esc(h)}</h2>${ro
 $('down').onclick=()=>$('bio').scrollIntoView({behavior:'smooth'});
 
 /* 상세 보기 — 한 화면에 1~3장, 왼쪽 위 기준 */
-const GAP=()=>Math.round(Math.min(64,Math.max(20,innerWidth*.032)));   /* '떨어지게' 간격 */
+const GAP=()=>Math.round(Math.min(40,Math.max(14,innerWidth*.021)));   /* '떨어지게' 간격 */
 const GAPS={gap:1,tight:.4,hair:.22};
 function layout(){
   const box=$('stage'), sl=box.firstElementChild; if(!cur||!sl) return;
@@ -343,6 +329,10 @@ function openWork(id,start){
   const GROUP=[2,1,1,3,1,2,1,1,2,3,1,1];
   const tb=(k,im)=>`<button data-k="${k}" aria-label="${k+1}"><img src="${esc(im.src)}" alt="" loading="lazy"></button>`;
   let html='',k=0,g=0;
+  if(w.slides.every(s=>s.g)){   /* 작업물별로 모아서 */
+    w.slides.forEach((s,i)=>{ if(i===0||s.g!==w.slides[i-1].g) html+=(i?'</div>':'')+'<div class="tc">'; html+=`<div class="tg${s.mode.startsWith('join')?' j':''}">`+s.ims.map(im=>tb(i,im)).join('')+'</div>'; });
+    html+='</div>'; k=w.slides.length;
+  }
   while(k<w.slides.length){
     if(w.slides[k].mode!=='single'){ html+=`<div class="tg${w.slides[k].mode.startsWith('join')?' j':''}">`+w.slides[k].ims.map(im=>tb(k,im)).join('')+'</div>'; k++; continue; }
     let n=GROUP[g++%GROUP.length], part='';
