@@ -10,9 +10,10 @@
 
 - `category` 작업 분류(영문), `title` 작업명(영문), `client` 클라이언트, `credits` 상세 크레딧 줄들 — 지금은 화면에 안 나옴 (`SHOW_INFO = true`로 바꾸면 다시 표시)
 - `images` `[사진 경로, 가로px, 세로px]` 목록 — 첫 번째가 메인 대표 사진
-- `HERO` — Info 페이지 대표 사진
 - `SELECTED` — View Portfolio 선별 사진 `[작업 id, 사진 번호]`
-- `BIO` — Info 페이지 작가 소개글 (문단마다 한 줄)
+
+## Info 페이지 보관
+2026-12-29에 사이트에서 뺐습니다. 빼기 직전 전체 버전은 `info-backup` 브랜치에 있습니다 (소개글·약력·연락처·대표 사진·View Portfolio 연결 포함).
 
 ## 도메인 연결 (구매 후)
 1. 저장소에 `CNAME` 파일을 만들고 `aaooaq.com` 한 줄을 적습니다.
