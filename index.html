@@ -5,10 +5,10 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>na yun ju</title>
 <meta name="description" content="photographer">
-<link rel="canonical" href="https://aaooaq.com/">
+<link rel="canonical" href="https://nayunju.com/">
 <meta property="og:title" content="na yun ju">
 <meta property="og:description" content="photographer">
-<meta property="og:url" content="https://aaooaq.com/">
+<meta property="og:url" content="https://nayunju.com/">
 <meta property="og:type" content="website">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -81,9 +81,11 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;text-transf
 .thumbs button img{display:block;height:var(--th);width:auto}
 @media (hover:hover){.thumbs:has(button:hover) button:not(:hover){opacity:.45}}   /* 사진 위에 있을 때만 나머지가 흐려짐 */
 
+/* ── 인포: 연락처만 (소개글·약력 있는 버전은 info-backup 브랜치) ── */
+.contact{min-height:calc(100svh - var(--head) - 60px);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:40px var(--g);font-size:18px;line-height:1.4;text-align:center}
 .foot{padding:0 15px 24px;color:var(--mute);font-size:11px;text-transform:uppercase;letter-spacing:.06em}
 
-@media (hover:hover){.nav a:hover,.vbar button:hover{opacity:.6}}
+@media (hover:hover){.nav a:hover,.vbar button:hover,.contact a:hover{opacity:.6}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 
 /* ── 작은 화면 ── */
@@ -107,10 +109,19 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;text-transf
 <header class="nav up">
   <a class="l" href="#work">Work</a>
   <a class="brand" id="brand" href="#work" aria-label="Na Yun Ju — Photographer"><b>Na Yun Ju</b><span>Photographer</span></a>
+  <a class="r" href="#info">Info</a>
 </header>
 
 <main>
   <section class="page on" id="p-work"><div class="feed" id="feed"></div></section>
+
+  <section class="page" id="p-info">
+    <div class="contact">
+      <a href="https://www.instagram.com/aao.oaq/" target="_blank" rel="noopener">@aao.oaq</a>
+      <a href="mailto:nayunju0192@gmail.com">nayunju0192@gmail.com</a>
+      <a href="tel:+821083170461">+82 10 8317 0461</a>
+    </div>
+  </section>
 </main>
 
 <footer class="foot">© Na Yun Ju</footer>
@@ -260,16 +271,20 @@ function openWork(id,start){
 }
 function closeWork(){ $('viewer').classList.remove('on'); document.body.style.overflow=''; cur=null; }
 
-/* 라우팅: #work #portfolio #작업id */
-let pendingStart=0;
+/* 라우팅: #work #info #portfolio #작업id */
+let lastPage='work',memo={},pendingStart=0;
 function route(){
   const h=location.hash.slice(1)||'work';
-  if(h==='work') closeWork();
-  else if(!openWork(h,pendingStart)) location.hash='work';
+  if(h==='work'||h==='info'){
+    closeWork();
+    const prev=lastPage; if(h!==prev) memo[prev]=scrollY;
+    document.querySelectorAll('.page').forEach(p=>p.classList.toggle('on',p.id==='p-'+h));
+    lastPage=h; if(h!==prev) scrollTo(0,memo[h]||0);
+  } else if(!openWork(h,pendingStart)) location.hash='work';
   pendingStart=0;
 }
 function go(id,start){ pendingStart=start||0; if(location.hash==='#'+id) route(); else location.hash=id; }
-const back=()=>{ location.hash='work'; };
+const back=()=>{ location.hash=lastPage; };
 
 document.addEventListener('click',e=>{ const p=e.target.closest('.post'); if(p) go(p.dataset.id); });
 document.addEventListener('keydown',e=>{
